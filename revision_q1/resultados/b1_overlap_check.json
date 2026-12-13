@@ -1,0 +1,146 @@
+{
+  "ptbxl_patient_counts": {
+    "train": 15023,
+    "val": 1942,
+    "test": 1904
+  },
+  "ptbxl_ecg_counts": {
+    "test": 2198,
+    "train": 17418,
+    "val": 2183
+  },
+  "ptbxl_patient_overlaps": {
+    "train_test": 0,
+    "val_test": 0,
+    "train_val": 0
+  },
+  "pairs_v2_stats": {
+    "G1_NDT": {
+      "ecg_counts": {
+        "val": 550,
+        "test": 550,
+        "train": 732
+      },
+      "patient_counts": {
+        "val": 526,
+        "test": 526,
+        "train": 727
+      },
+      "patient_overlap_train_test": 0,
+      "patient_overlap_val_test": 0
+    },
+    "G2_NDT": {
+      "ecg_counts": {
+        "train": 3058,
+        "val": 380,
+        "test": 380
+      },
+      "patient_counts": {
+        "train": 2922,
+        "val": 365,
+        "test": 366
+      },
+      "patient_overlap_train_test": 0,
+      "patient_overlap_val_test": 0
+    },
+    "G3_NDT": {
+      "ecg_counts": {
+        "train": 7200,
+        "val": 889,
+        "test": 902
+      },
+      "patient_counts": {
+        "train": 6745,
+        "val": 844,
+        "test": 835
+      },
+      "patient_overlap_train_test": 0,
+      "patient_overlap_val_test": 0
+    },
+    "G1_LAFB": {
+      "ecg_counts": {
+        "train": 732,
+        "test": 522,
+        "val": 521
+      },
+      "patient_counts": {
+        "train": 722,
+        "test": 493,
+        "val": 504
+      },
+      "patient_overlap_train_test": 0,
+      "patient_overlap_val_test": 0
+    },
+    "G2_LAFB": {
+      "ecg_counts": {
+        "test": 358,
+        "val": 356,
+        "train": 2864
+      },
+      "patient_counts": {
+        "test": 343,
+        "val": 344,
+        "train": 2697
+      },
+      "patient_overlap_train_test": 0,
+      "patient_overlap_val_test": 0
+    },
+    "G3_LAFB": {
+      "ecg_counts": {
+        "train": 6996,
+        "test": 877,
+        "val": 865
+      },
+      "patient_counts": {
+        "train": 6554,
+        "test": 814,
+        "val": 827
+      },
+      "patient_overlap_train_test": 0,
+      "patient_overlap_val_test": 0
+    },
+    "G1_ASMI": {
+      "ecg_counts": {
+        "train": 732,
+        "test": 498,
+        "val": 520
+      },
+      "patient_counts": {
+        "train": 715,
+        "test": 462,
+        "val": 504
+      },
+      "patient_overlap_train_test": 0,
+      "patient_overlap_val_test": 0
+    },
+    "G2_ASMI": {
+      "ecg_counts": {
+        "val": 356,
+        "train": 2828,
+        "test": 338
+      },
+      "patient_counts": {
+        "val": 342,
+        "train": 2612,
+        "test": 311
+      },
+      "patient_overlap_train_test": 0,
+      "patient_overlap_val_test": 0
+    },
+    "G3_ASMI": {
+      "ecg_counts": {
+        "train": 6971,
+        "val": 864,
+        "test": 859
+      },
+      "patient_counts": {
+        "train": 6478,
+        "val": 824,
+        "test": 787
+      },
+      "patient_overlap_train_test": 0,
+      "patient_overlap_val_test": 0
+    }
+  },
+  "note": "Separaci\u00f3n garantizada por strat_fold (PTB-XL). No es posible verificar si Q-HEART fue preentrenado en estos ECGs sin acceso al listado de entrenamiento de ECG-QA oficial."
+}

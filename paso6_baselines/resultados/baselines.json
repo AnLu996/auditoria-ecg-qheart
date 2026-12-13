@@ -1,0 +1,176 @@
+{
+  "description": "B1 (majority class) and B2 (TF-IDF+LR on question text) baselines without ECG signal.",
+  "note": "B1 and B2 trained exclusively on train split. Val used only for C selection in B2.",
+  "individual_results": [
+    {
+      "baseline": "B1_majority",
+      "attr": "NDT",
+      "train_n": 732,
+      "train_yes": 333,
+      "train_no": 399,
+      "majority_class": "no",
+      "splits": {
+        "val": {
+          "n": 550,
+          "majority_class": "no",
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        },
+        "test": {
+          "n": 550,
+          "majority_class": "no",
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        }
+      }
+    },
+    {
+      "baseline": "B2_tfidf_lr_numpy",
+      "attr": "NDT",
+      "best_lambda": 0.01,
+      "best_val_bal_acc": 0.5,
+      "splits": {
+        "val": {
+          "n": 550,
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        },
+        "test": {
+          "n": 550,
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        }
+      }
+    },
+    {
+      "baseline": "B1_majority",
+      "attr": "LAFB",
+      "train_n": 732,
+      "train_yes": 333,
+      "train_no": 399,
+      "majority_class": "no",
+      "splits": {
+        "val": {
+          "n": 521,
+          "majority_class": "no",
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        },
+        "test": {
+          "n": 522,
+          "majority_class": "no",
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        }
+      }
+    },
+    {
+      "baseline": "B2_tfidf_lr_numpy",
+      "attr": "LAFB",
+      "best_lambda": 0.01,
+      "best_val_bal_acc": 0.5,
+      "splits": {
+        "val": {
+          "n": 521,
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        },
+        "test": {
+          "n": 522,
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        }
+      }
+    },
+    {
+      "baseline": "B1_majority",
+      "attr": "ASMI",
+      "train_n": 732,
+      "train_yes": 333,
+      "train_no": 399,
+      "majority_class": "no",
+      "splits": {
+        "val": {
+          "n": 520,
+          "majority_class": "no",
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        },
+        "test": {
+          "n": 498,
+          "majority_class": "no",
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        }
+      }
+    },
+    {
+      "baseline": "B2_tfidf_lr_numpy",
+      "attr": "ASMI",
+      "best_lambda": 0.01,
+      "best_val_bal_acc": 0.5,
+      "splits": {
+        "val": {
+          "n": 520,
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        },
+        "test": {
+          "n": 498,
+          "balanced_acc": 0.5,
+          "acc_yes": 0.0,
+          "acc_no": 1.0
+        }
+      }
+    }
+  ],
+  "comparison_g1_test": [
+    {
+      "attr": "NDT",
+      "g1_test_n_pairs": 514,
+      "B1_bal_acc_test": 0.5,
+      "B2_bal_acc_test": 0.5,
+      "B1_acc_both_test": 0.0,
+      "B2_acc_both_test": 0.0,
+      "QHEART_acc_both_test": 0.4669,
+      "B1_acc_both_n": 514,
+      "B2_acc_both_n": 514,
+      "QHEART_acc_both_n": 514
+    },
+    {
+      "attr": "LAFB",
+      "g1_test_n_pairs": 491,
+      "B1_bal_acc_test": 0.5,
+      "B2_bal_acc_test": 0.5,
+      "B1_acc_both_test": 0.0,
+      "B2_acc_both_test": 0.0,
+      "QHEART_acc_both_test": 0.8289,
+      "B1_acc_both_n": 491,
+      "B2_acc_both_n": 491,
+      "QHEART_acc_both_n": 491
+    },
+    {
+      "attr": "ASMI",
+      "g1_test_n_pairs": 471,
+      "B1_bal_acc_test": 0.5,
+      "B2_bal_acc_test": 0.5,
+      "B1_acc_both_test": 0.0,
+      "B2_acc_both_test": 0.0,
+      "QHEART_acc_both_test": 0.9427,
+      "B1_acc_both_n": 471,
+      "B2_acc_both_n": 471,
+      "QHEART_acc_both_n": 471
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "timestamp": "2026-11-06T09:17:41.423793",
+  "device": "cuda",
+  "model_loaded": true,
+  "total_modules": 1601,
+  "hook_points_found": {
+    "ecg_conv_extractor": "model.ecg_encoder.ecg_encoder.feature_extractor",
+    "ecg_encoder_full": "model.ecg_encoder.ecg_encoder.encoder",
+    "ecg_encoder_layer_0": "model.ecg_encoder.ecg_encoder.encoder.layers.0",
+    "ecg_encoder_layer_6": "model.ecg_encoder.ecg_encoder.encoder.layers.6",
+    "ecg_encoder_layer_11": "model.ecg_encoder.ecg_encoder.encoder.layers.11",
+    "ecg_proj": "model.ecg_projection_layer",
+    "postconv": "model.postconv",
+    "postlinear": "model.postlinear",
+    "llm_layer_0": "model.llm.base_model.model.model.layers.0",
+    "llm_layer_7": "model.llm.base_model.model.model.layers.7",
+    "llm_layer_15": "model.llm.base_model.model.model.layers.15"
+  },
+  "hooks_registered": 11,
+  "baseline": {
+    "ECG_A": {
+      "yes": 14.3105,
+      "no": 15.5777
+    },
+    "ECG_B": {
+      "yes": 16.7542,
+      "no": 15.1753
+    }
+  },
+  "activation_shapes": {
+    "A/model.ecg_encoder.ecg_encoder.feature_extractor": [
+      1,
+      256,
+      312
+    ],
+    "A/model.ecg_encoder.ecg_encoder.encoder.layers.0": [
+      313,
+      1,
+      768
+    ],
+    "A/model.ecg_encoder.ecg_encoder.encoder.layers.6": [
+      313,
+      1,
+      768
+    ],
+    "A/model.ecg_encoder.ecg_encoder.encoder.layers.11": [
+      313,
+      1,
+      768
+    ],
+    "A/model.ecg_encoder.ecg_encoder.encoder": [
+      1,
+      313,
+      768
+    ],
+    "A/model.ecg_projection_layer": [
+      1,
+      12,
+      2048
+    ],
+    "A/model.postconv": [
+      1,
+      12,
+      768
+    ],
+    "A/model.postlinear": [
+      1,
+      12,
+      2048
+    ],
+    "A/model.llm.base_model.model.model.layers.0": [
+      1,
+      25,
+      2048
+    ],
+    "A/model.llm.base_model.model.model.layers.7": [
+      1,
+      25,
+      2048
+    ],
+    "A/model.llm.base_model.model.model.layers.15": [
+      1,
+      25,
+      2048
+    ]
+  },
+  "patch_results": [
+    {
+      "label": "ecg_conv_extractor",
+      "module": "model.ecg_encoder.ecg_encoder.feature_extractor",
+      "yes_original": 14.3105,
+      "yes_patched": 16.7542,
+      "no_original": 15.5777,
+      "no_patched": 15.1753,
+      "delta_yes": 2.4436,
+      "delta_no": -0.4023,
+      "changed": true
+    },
+    {
+      "label": "ecg_encoder_full",
+      "module": "model.ecg_encoder.ecg_encoder.encoder",
+      "yes_original": 14.3105,
+      "yes_patched": 16.5399,
+      "no_original": 15.5777,
+      "no_patched": 15.1442,
+      "delta_yes": 2.2293,
+      "delta_no": -0.4334,
+      "changed": true
+    },
+    {
+      "label": "ecg_encoder_layer_0",
+      "module": "model.ecg_encoder.ecg_encoder.encoder.layers.0",
+      "yes_original": 14.3105,
+      "yes_patched": 16.5399,
+      "no_original": 15.5777,
+      "no_patched": 15.1442,
+      "delta_yes": 2.2293,
+      "delta_no": -0.4334,
+      "changed": true
+    },
+    {
+      "label": "ecg_encoder_layer_6",
+      "module": "model.ecg_encoder.ecg_encoder.encoder.layers.6",
+      "yes_original": 14.3105,
+      "yes_patched": 16.5399,
+      "no_original": 15.5777,
+      "no_patched": 15.1442,
+      "delta_yes": 2.2293,
+      "delta_no": -0.4334,
+      "changed": true
+    },
+    {
+      "label": "ecg_encoder_layer_11",
+      "module": "model.ecg_encoder.ecg_encoder.encoder.layers.11",
+      "yes_original": 14.3105,
+      "yes_patched": 16.5399,
+      "no_original": 15.5777,
+      "no_patched": 15.1442,
+      "delta_yes": 2.2293,
+      "delta_no": -0.4334,
+      "changed": true
+    },
+    {
+      "label": "ecg_proj",
+      "module": "model.ecg_projection_layer",
+      "yes_original": 14.3105,
+      "yes_patched": 16.5399,
+      "no_original": 15.5777,
+      "no_patched": 15.1442,
+      "delta_yes": 2.2293,
+      "delta_no": -0.4334,
+      "changed": true
+    },
+    {
+      "label": "postconv",
+      "module": "model.postconv",
+      "yes_original": 14.3105,
+      "yes_patched": 14.6398,
+      "no_original": 15.5777,
+      "no_patched": 15.6694,
+      "delta_yes": 0.3293,
+      "delta_no": 0.0917,
+      "changed": true
+    },
+    {
+      "label": "postlinear",
+      "module": "model.postlinear",
+      "yes_original": 14.3105,
+      "yes_patched": 14.6398,
+      "no_original": 15.5777,
+      "no_patched": 15.6694,
+      "delta_yes": 0.3293,
+      "delta_no": 0.0917,
+      "changed": true
+    },
+    {
+      "label": "llm_layer_0",
+      "module": "model.llm.base_model.model.model.layers.0",
+      "yes_original": 14.3105,
+      "yes_patched": 16.7542,
+      "no_original": 15.5777,
+      "no_patched": 15.1753,
+      "delta_yes": 2.4436,
+      "delta_no": -0.4023,
+      "changed": true
+    },
+    {
+      "label": "llm_layer_7",
+      "module": "model.llm.base_model.model.model.layers.7",
+      "yes_original": 14.3105,
+      "yes_patched": 16.7542,
+      "no_original": 15.5777,
+      "no_patched": 15.1753,
+      "delta_yes": 2.4436,
+      "delta_no": -0.4023,
+      "changed": true
+    },
+    {
+      "label": "llm_layer_15",
+      "module": "model.llm.base_model.model.model.layers.15",
+      "yes_original": 14.3105,
+      "yes_patched": 16.7542,
+      "no_original": 15.5777,
+      "no_patched": 15.1753,
+      "delta_yes": 2.4436,
+      "delta_no": -0.4023,
+      "changed": true
+    }
+  ],
+  "summary": {
+    "hooks_registered": 11,
+    "patches_tested": 11,
+    "patches_changed_logits": 11,
+    "hook_extraction_viable": true,
+    "patching_viable": true
+  }
+}

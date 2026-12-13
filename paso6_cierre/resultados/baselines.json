@@ -1,0 +1,170 @@
+[
+  {
+    "attr": "NDT",
+    "baseline": "B1_majority",
+    "train_n": 7200,
+    "train_pos": 1458,
+    "train_neg": 5742,
+    "majority_class": "no",
+    "test_n": 902,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "yes": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 181
+      },
+      "no": {
+        "precision": 0.7993,
+        "recall": 1.0,
+        "f1": 0.8885,
+        "support": 721
+      }
+    }
+  },
+  {
+    "attr": "NDT",
+    "baseline": "B2_tfidf_question",
+    "train_n_obs": 144000,
+    "train_n_unique_questions": 5,
+    "test_n_obs": 18040,
+    "test_n_unique_questions": 5,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "yes": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3620
+      },
+      "no": {
+        "precision": 0.7993,
+        "recall": 1.0,
+        "f1": 0.8885,
+        "support": 14420
+      }
+    }
+  },
+  {
+    "attr": "NDT",
+    "baseline": "B1_majority_on_G1test",
+    "majority_class": "no",
+    "train_n": 7200,
+    "g1_test_unique_ecgs": 550,
+    "balanced_accuracy": 0.5,
+    "note": "G1 usa pregunta fija por atributo; B2 no aporta sobre B1 en este subconjunto."
+  },
+  {
+    "attr": "LAFB",
+    "baseline": "B1_majority",
+    "train_n": 6996,
+    "train_pos": 1265,
+    "train_neg": 5731,
+    "majority_class": "no",
+    "test_n": 877,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "yes": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 158
+      },
+      "no": {
+        "precision": 0.8198,
+        "recall": 1.0,
+        "f1": 0.901,
+        "support": 719
+      }
+    }
+  },
+  {
+    "attr": "LAFB",
+    "baseline": "B2_tfidf_question",
+    "train_n_obs": 139920,
+    "train_n_unique_questions": 5,
+    "test_n_obs": 17540,
+    "test_n_unique_questions": 5,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "yes": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3160
+      },
+      "no": {
+        "precision": 0.8198,
+        "recall": 1.0,
+        "f1": 0.901,
+        "support": 14380
+      }
+    }
+  },
+  {
+    "attr": "LAFB",
+    "baseline": "B1_majority_on_G1test",
+    "majority_class": "no",
+    "train_n": 6996,
+    "g1_test_unique_ecgs": 522,
+    "balanced_accuracy": 0.5,
+    "note": "G1 usa pregunta fija por atributo; B2 no aporta sobre B1 en este subconjunto."
+  },
+  {
+    "attr": "ASMI",
+    "baseline": "B1_majority",
+    "train_n": 6971,
+    "train_pos": 1228,
+    "train_neg": 5743,
+    "majority_class": "no",
+    "test_n": 859,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "yes": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 138
+      },
+      "no": {
+        "precision": 0.8393,
+        "recall": 1.0,
+        "f1": 0.9127,
+        "support": 721
+      }
+    }
+  },
+  {
+    "attr": "ASMI",
+    "baseline": "B2_tfidf_question",
+    "train_n_obs": 139420,
+    "train_n_unique_questions": 5,
+    "test_n_obs": 17180,
+    "test_n_unique_questions": 5,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "yes": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2760
+      },
+      "no": {
+        "precision": 0.8393,
+        "recall": 1.0,
+        "f1": 0.9127,
+        "support": 14420
+      }
+    }
+  },
+  {
+    "attr": "ASMI",
+    "baseline": "B1_majority_on_G1test",
+    "majority_class": "no",
+    "train_n": 6971,
+    "g1_test_unique_ecgs": 498,
+    "balanced_accuracy": 0.5,
+    "note": "G1 usa pregunta fija por atributo; B2 no aporta sobre B1 en este subconjunto."
+  }
+]

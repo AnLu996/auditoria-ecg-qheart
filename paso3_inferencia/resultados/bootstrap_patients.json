@@ -1,0 +1,287 @@
+[
+  {
+    "attr": "NDT",
+    "metric": "G1_acc_both",
+    "split": "test",
+    "n_pairs": 514,
+    "n_patients": 299,
+    "n_skipped": 0,
+    "point": 0.4669,
+    "wilson_95ci": [
+      0.4242,
+      0.5101
+    ],
+    "boot_patient_95ci": [
+      0.4156,
+      0.5198
+    ],
+    "note": "Cluster = min(pid_A, pid_B). Un paciente puede aparecer en múltiples pares."
+  },
+  {
+    "attr": "NDT",
+    "metric": "G2_consistency",
+    "split": "test",
+    "n_pairs": 190,
+    "n_patients": 185,
+    "n_skipped": 0,
+    "point": 0.7316,
+    "wilson_95ci": [
+      0.6644,
+      0.7895
+    ],
+    "boot_patient_95ci": [
+      0.6684,
+      0.7914
+    ]
+  },
+  {
+    "attr": "NDT",
+    "metric": "G3_ALL",
+    "n_pairs": 89910,
+    "n_patients": 8424,
+    "n_skipped": 0,
+    "consistency": {
+      "point": 0.8163,
+      "wilson_95ci": [
+        0.8138,
+        0.8188
+      ],
+      "boot_patient_95ci": [
+        0.8113,
+        0.8215
+      ]
+    },
+    "correctness": {
+      "point": 0.6325,
+      "wilson_95ci": [
+        0.6302,
+        0.6347
+      ],
+      "boot_patient_95ci": [
+        0.6239,
+        0.641
+      ]
+    },
+    "note": "Cluster = patient_id. Paráfrasis del mismo ECG no son independientes."
+  },
+  {
+    "attr": "NDT",
+    "metric": "G3_test",
+    "n_pairs": 9020,
+    "n_patients": 835,
+    "n_skipped": 0,
+    "consistency": {
+      "point": 0.8242,
+      "wilson_95ci": [
+        0.8162,
+        0.8319
+      ],
+      "boot_patient_95ci": [
+        0.8069,
+        0.8396
+      ]
+    },
+    "correctness": {
+      "point": 0.6242,
+      "wilson_95ci": [
+        0.6171,
+        0.6312
+      ],
+      "boot_patient_95ci": [
+        0.5969,
+        0.6508
+      ]
+    },
+    "note": "Cluster = patient_id. Paráfrasis del mismo ECG no son independientes."
+  },
+  {
+    "attr": "LAFB",
+    "metric": "G1_acc_both",
+    "split": "test",
+    "n_pairs": 491,
+    "n_patients": 259,
+    "n_skipped": 0,
+    "point": 0.8289,
+    "wilson_95ci": [
+      0.7931,
+      0.8596
+    ],
+    "boot_patient_95ci": [
+      0.7873,
+      0.8682
+    ],
+    "note": "Cluster = min(pid_A, pid_B). Un paciente puede aparecer en múltiples pares."
+  },
+  {
+    "attr": "LAFB",
+    "metric": "G2_consistency",
+    "split": "test",
+    "n_pairs": 179,
+    "n_patients": 173,
+    "n_skipped": 0,
+    "point": 0.8603,
+    "wilson_95ci": [
+      0.802,
+      0.9036
+    ],
+    "boot_patient_95ci": [
+      0.8068,
+      0.9101
+    ]
+  },
+  {
+    "attr": "LAFB",
+    "metric": "G3_ALL",
+    "n_pairs": 87380,
+    "n_patients": 8195,
+    "n_skipped": 0,
+    "consistency": {
+      "point": 0.7415,
+      "wilson_95ci": [
+        0.7386,
+        0.7444
+      ],
+      "boot_patient_95ci": [
+        0.736,
+        0.7471
+      ]
+    },
+    "correctness": {
+      "point": 0.7193,
+      "wilson_95ci": [
+        0.7172,
+        0.7214
+      ],
+      "boot_patient_95ci": [
+        0.7127,
+        0.7261
+      ]
+    },
+    "note": "Cluster = patient_id. Paráfrasis del mismo ECG no son independientes."
+  },
+  {
+    "attr": "LAFB",
+    "metric": "G3_test",
+    "n_pairs": 8770,
+    "n_patients": 814,
+    "n_skipped": 0,
+    "consistency": {
+      "point": 0.743,
+      "wilson_95ci": [
+        0.7337,
+        0.752
+      ],
+      "boot_patient_95ci": [
+        0.7257,
+        0.7594
+      ]
+    },
+    "correctness": {
+      "point": 0.72,
+      "wilson_95ci": [
+        0.7133,
+        0.7266
+      ],
+      "boot_patient_95ci": [
+        0.6979,
+        0.7418
+      ]
+    },
+    "note": "Cluster = patient_id. Paráfrasis del mismo ECG no son independientes."
+  },
+  {
+    "attr": "ASMI",
+    "metric": "G1_acc_both",
+    "split": "test",
+    "n_pairs": 471,
+    "n_patients": 262,
+    "n_skipped": 0,
+    "point": 0.9427,
+    "wilson_95ci": [
+      0.9179,
+      0.9603
+    ],
+    "boot_patient_95ci": [
+      0.9204,
+      0.963
+    ],
+    "note": "Cluster = min(pid_A, pid_B). Un paciente puede aparecer en múltiples pares."
+  },
+  {
+    "attr": "ASMI",
+    "metric": "G2_consistency",
+    "split": "test",
+    "n_pairs": 169,
+    "n_patients": 165,
+    "n_skipped": 0,
+    "point": 0.9112,
+    "wilson_95ci": [
+      0.8587,
+      0.9455
+    ],
+    "boot_patient_95ci": [
+      0.8639,
+      0.9521
+    ]
+  },
+  {
+    "attr": "ASMI",
+    "metric": "G3_ALL",
+    "n_pairs": 86940,
+    "n_patients": 8089,
+    "n_skipped": 0,
+    "consistency": {
+      "point": 0.8592,
+      "wilson_95ci": [
+        0.8569,
+        0.8615
+      ],
+      "boot_patient_95ci": [
+        0.8543,
+        0.8639
+      ]
+    },
+    "correctness": {
+      "point": 0.8699,
+      "wilson_95ci": [
+        0.8683,
+        0.8715
+      ],
+      "boot_patient_95ci": [
+        0.8647,
+        0.8749
+      ]
+    },
+    "note": "Cluster = patient_id. Paráfrasis del mismo ECG no son independientes."
+  },
+  {
+    "attr": "ASMI",
+    "metric": "G3_test",
+    "n_pairs": 8590,
+    "n_patients": 787,
+    "n_skipped": 0,
+    "consistency": {
+      "point": 0.8582,
+      "wilson_95ci": [
+        0.8507,
+        0.8654
+      ],
+      "boot_patient_95ci": [
+        0.843,
+        0.8733
+      ]
+    },
+    "correctness": {
+      "point": 0.8738,
+      "wilson_95ci": [
+        0.8688,
+        0.8787
+      ],
+      "boot_patient_95ci": [
+        0.8578,
+        0.8891
+      ]
+    },
+    "note": "Cluster = patient_id. Paráfrasis del mismo ECG no son independientes."
+  }
+]

@@ -1,0 +1,164 @@
+{
+  "total_unique_ecg_ids": 11649,
+  "stats_by_attr_group": {
+    "NDT": {
+      "G1": {
+        "val": {
+          "n_pairs": 514,
+          "n_ecgs": 550,
+          "n_patients": 526
+        },
+        "test": {
+          "n_pairs": 514,
+          "n_ecgs": 550,
+          "n_patients": 526
+        },
+        "train": {
+          "n_pairs": 666,
+          "n_ecgs": 732,
+          "n_patients": 727
+        }
+      },
+      "G2": {
+        "train": {
+          "n_pairs": 1529,
+          "n_ecgs": 3058,
+          "n_patients": 2922
+        },
+        "val": {
+          "n_pairs": 190,
+          "n_ecgs": 380,
+          "n_patients": 365
+        },
+        "test": {
+          "n_pairs": 190,
+          "n_ecgs": 380,
+          "n_patients": 366
+        }
+      },
+      "G3": {
+        "train": {
+          "n_pairs": 72000,
+          "n_ecgs": 7200,
+          "n_patients": 6745
+        },
+        "val": {
+          "n_pairs": 8890,
+          "n_ecgs": 889,
+          "n_patients": 844
+        },
+        "test": {
+          "n_pairs": 9020,
+          "n_ecgs": 902,
+          "n_patients": 835
+        }
+      }
+    },
+    "LAFB": {
+      "G1": {
+        "train": {
+          "n_pairs": 666,
+          "n_ecgs": 732,
+          "n_patients": 722
+        },
+        "test": {
+          "n_pairs": 491,
+          "n_ecgs": 522,
+          "n_patients": 493
+        },
+        "val": {
+          "n_pairs": 490,
+          "n_ecgs": 521,
+          "n_patients": 504
+        }
+      },
+      "G2": {
+        "test": {
+          "n_pairs": 179,
+          "n_ecgs": 358,
+          "n_patients": 343
+        },
+        "val": {
+          "n_pairs": 178,
+          "n_ecgs": 356,
+          "n_patients": 344
+        },
+        "train": {
+          "n_pairs": 1432,
+          "n_ecgs": 2864,
+          "n_patients": 2697
+        }
+      },
+      "G3": {
+        "train": {
+          "n_pairs": 69960,
+          "n_ecgs": 6996,
+          "n_patients": 6554
+        },
+        "test": {
+          "n_pairs": 8770,
+          "n_ecgs": 877,
+          "n_patients": 814
+        },
+        "val": {
+          "n_pairs": 8650,
+          "n_ecgs": 865,
+          "n_patients": 827
+        }
+      }
+    },
+    "ASMI": {
+      "G1": {
+        "train": {
+          "n_pairs": 666,
+          "n_ecgs": 732,
+          "n_patients": 715
+        },
+        "test": {
+          "n_pairs": 471,
+          "n_ecgs": 498,
+          "n_patients": 462
+        },
+        "val": {
+          "n_pairs": 489,
+          "n_ecgs": 520,
+          "n_patients": 504
+        }
+      },
+      "G2": {
+        "val": {
+          "n_pairs": 178,
+          "n_ecgs": 356,
+          "n_patients": 342
+        },
+        "train": {
+          "n_pairs": 1414,
+          "n_ecgs": 2828,
+          "n_patients": 2612
+        },
+        "test": {
+          "n_pairs": 169,
+          "n_ecgs": 338,
+          "n_patients": 311
+        }
+      },
+      "G3": {
+        "train": {
+          "n_pairs": 69710,
+          "n_ecgs": 6971,
+          "n_patients": 6478
+        },
+        "val": {
+          "n_pairs": 8640,
+          "n_ecgs": 864,
+          "n_patients": 824
+        },
+        "test": {
+          "n_pairs": 8590,
+          "n_ecgs": 859,
+          "n_patients": 787
+        }
+      }
+    }
+  }
+}

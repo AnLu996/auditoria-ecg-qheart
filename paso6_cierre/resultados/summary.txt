@@ -1,0 +1,75 @@
+========================================================================
+RESUMEN DE CIERRE — EXPERIMENTOS Q-HEART / ECG-QA
+========================================================================
+
+[BASELINES SIN SEÑAL ECG]
+  NDT   B1_majority                         bacc=0.5
+  NDT   B2_tfidf_question                   bacc=0.5
+  NDT   B1_majority_on_G1test               bacc=0.5
+  LAFB  B1_majority                         bacc=0.5
+  LAFB  B2_tfidf_question                   bacc=0.5
+  LAFB  B1_majority_on_G1test               bacc=0.5
+  ASMI  B1_majority                         bacc=0.5
+  ASMI  B2_tfidf_question                   bacc=0.5
+  ASMI  B1_majority_on_G1test               bacc=0.5
+
+[SONDAS LINEALES — AUC MEDIO ± DESV (3 semillas) + PERMUTACIÓN]
+  NDT   ecg_conv        AUC=0.5460±0.0000  perm=0.498  p=0.02
+  NDT   ecg_enc_full    AUC=0.9411±0.0000  perm=0.4941  p=0.0
+  NDT   ecg_enc_L0      AUC=0.9216±0.0000  perm=0.5026  p=0.0
+  NDT   ecg_enc_L6      AUC=0.9326±0.0000  perm=0.4999  p=0.0
+  NDT   ecg_enc_L11     AUC=0.9411±0.0000  perm=0.4941  p=0.0
+  NDT   ecg_proj        AUC=0.9504±0.0000  perm=0.502  p=0.0
+  NDT   postconv        AUC=0.8816±0.0000  perm=0.5038  p=0.0
+  NDT   postlinear      AUC=0.8825±0.0000  perm=0.5035  p=0.0
+  NDT   llm_L0          AUC=0.9434±0.0000  perm=0.4929  p=0.0
+  NDT   llm_L7          AUC=0.9398±0.0000  perm=0.4988  p=0.0
+  NDT   llm_L15         AUC=0.9338±0.0000  perm=0.5  p=0.0
+  LAFB  ecg_conv        AUC=0.5964±0.0000  perm=0.5003  p=0.0
+  LAFB  ecg_enc_full    AUC=0.9978±0.0000  perm=0.502  p=0.0
+  LAFB  ecg_enc_L0      AUC=0.9952±0.0000  perm=0.4975  p=0.0
+  LAFB  ecg_enc_L6      AUC=0.9967±0.0000  perm=0.5062  p=0.0
+  LAFB  ecg_enc_L11     AUC=0.9978±0.0000  perm=0.502  p=0.0
+  LAFB  ecg_proj        AUC=0.9966±0.0000  perm=0.4947  p=0.0
+  LAFB  postconv        AUC=0.9696±0.0000  perm=0.4983  p=0.0
+  LAFB  postlinear      AUC=0.9674±0.0000  perm=0.4979  p=0.0
+  LAFB  llm_L0          AUC=0.9967±0.0000  perm=0.499  p=0.0
+  LAFB  llm_L7          AUC=0.9976±0.0000  perm=0.5044  p=0.0
+  LAFB  llm_L15         AUC=0.9963±0.0000  perm=0.5025  p=0.0
+  ASMI  ecg_conv        AUC=0.5057±0.0000  perm=0.5017  p=0.42
+  ASMI  ecg_enc_full    AUC=0.9991±0.0000  perm=0.5006  p=0.0
+  ASMI  ecg_enc_L0      AUC=0.9928±0.0000  perm=0.4917  p=0.0
+  ASMI  ecg_enc_L6      AUC=0.9982±0.0000  perm=0.4945  p=0.0
+  ASMI  ecg_enc_L11     AUC=0.9991±0.0000  perm=0.5006  p=0.0
+  ASMI  ecg_proj        AUC=0.9989±0.0000  perm=0.489  p=0.0
+  ASMI  postconv        AUC=0.9513±0.0000  perm=0.4968  p=0.0
+  ASMI  postlinear      AUC=0.9541±0.0000  perm=0.4969  p=0.0
+  ASMI  llm_L0          AUC=0.9975±0.0000  perm=0.4947  p=0.0
+  ASMI  llm_L7          AUC=0.9987±0.0000  perm=0.5011  p=0.0
+  ASMI  llm_L15         AUC=0.9974±0.0000  perm=0.4973  p=0.0
+
+[PATCHING — EFECTOS POR (ATTR, GROUP)]
+  ASMI  G1_opposite      match_donor=96.00%  flip=92.00%  flip_to_donor=92.00%  n=100
+  ASMI  G2_samelabel     match_donor=97.00%  flip=6.00%  flip_to_donor=3.00%  n=100
+  LAFB  G1_opposite      match_donor=93.00%  flip=86.00%  flip_to_donor=86.00%  n=100
+  LAFB  G2_samelabel     match_donor=95.00%  flip=10.00%  flip_to_donor=5.00%  n=100
+  NDT   G1_opposite      match_donor=73.00%  flip=47.00%  flip_to_donor=47.00%  n=100
+  NDT   G2_samelabel     match_donor=82.00%  flip=23.00%  flip_to_donor=11.00%  n=100
+  Identidad OK: 60/60 (100.0%)
+
+[INTERVALOS DE INCERTIDUMBRE (BOOTSTRAP PACIENTES)]
+  NDT   G1_acc_both      point=0.4669  wilson=[0.4242, 0.5101]  boot=[0.4156, 0.5198]  patients=299
+  NDT   G2_consistency   point=0.7316  wilson=[0.6644, 0.7895]  boot=[0.6684, 0.7914]  patients=185
+  LAFB  G1_acc_both      point=0.8289  wilson=[0.7931, 0.8596]  boot=[0.7873, 0.8682]  patients=259
+  LAFB  G2_consistency   point=0.8603  wilson=[0.802, 0.9036]  boot=[0.8068, 0.9101]  patients=173
+  ASMI  G1_acc_both      point=0.9427  wilson=[0.9179, 0.9603]  boot=[0.9204, 0.963]  patients=262
+  ASMI  G2_consistency   point=0.9112  wilson=[0.8587, 0.9455]  boot=[0.8639, 0.9521]  patients=165
+
+[LIMITACIONES]
+  - Sesgo de negativos normales: negativos son NORM=100%: puede inflar exactitud si el modelo 
+  - Cobertura del checkpoint: no puede descartarse que Q-HEART haya sido entrenado sobre pacie
+  - Análisis exploratorio: la partición de validación y test fue usada para inspección y ajust
+  - Patching con reemplazo completo de estado: el reemplazo de tensores completos puede transp
+  - Uniformidad entre hooks: flip rates iguales entre capas no implica influencia uniforme; pu
+  - Tres atributos: hallazgos pueden ser específicos de NDT/LAFB/ASMI.
+========================================================================

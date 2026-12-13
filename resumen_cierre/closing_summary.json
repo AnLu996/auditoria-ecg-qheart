@@ -1,0 +1,1426 @@
+{
+  "description": "Closing summary of all experiments for the thesis. Covers behavioral evaluation (G1/G2/G3), baselines without ECG (B1/B2), linear probes (E4) with seed validation and permutation control, activation patching (E5) with patient-level CIs, and uncertainty estimation with patient-level bootstrap.",
+  "file_evidence": {
+    "bootstrap_patients": "E:/UNSA/Tesis/Tesis ahora si final final/experimentos/paso3_inferencia/resultados/bootstrap_patients.json",
+    "baselines": "E:/UNSA/Tesis/Tesis ahora si final final/experimentos/paso6_baselines/resultados/baselines.json",
+    "probe_results": "E:/UNSA/Tesis/Tesis ahora si final final/experimentos/paso4_probes/resultados/probe_results.json",
+    "probe_seeds": "E:/UNSA/Tesis/Tesis ahora si final final/experimentos/paso4_probes/resultados/probe_seeds_results.json",
+    "patch_analysis": "E:/UNSA/Tesis/Tesis ahora si final final/experimentos/paso5_patching/resultados/patch_analysis_v2.json",
+    "patch_identity": "E:/UNSA/Tesis/Tesis ahora si final final/experimentos/paso5_patching/resultados/patch_identity.json",
+    "confidence_intervals": "E:/UNSA/Tesis/Tesis ahora si final final/experimentos/paso3_inferencia/resultados/confidence_intervals.json"
+  },
+  "file_status": {
+    "bootstrap_patients": true,
+    "baselines": true,
+    "probe_results": true,
+    "probe_seeds": true,
+    "patch_analysis": true,
+    "patch_identity": true,
+    "confidence_intervals": true
+  },
+  "experiments": {
+    "E_B_baselines": {
+      "description": "B1 (majority class) and B2 (TF-IDF+LR) without ECG signal.",
+      "config": {
+        "B1": "majority class from training labels",
+        "B2": "TF-IDF char-ngram (3-5) + L2 logistic regression; lambda selected on val",
+        "evaluation": "G1 test pairs only; never touched during configuration"
+      },
+      "results": {
+        "NDT": {
+          "g1_test_n_pairs": 514,
+          "B1_bal_acc_test": 0.5,
+          "B2_bal_acc_test": 0.5,
+          "B1_acc_both_test": 0.0,
+          "B2_acc_both_test": 0.0,
+          "QHEART_acc_both_test": 0.4669
+        },
+        "LAFB": {
+          "g1_test_n_pairs": 491,
+          "B1_bal_acc_test": 0.5,
+          "B2_bal_acc_test": 0.5,
+          "B1_acc_both_test": 0.0,
+          "B2_acc_both_test": 0.0,
+          "QHEART_acc_both_test": 0.8289
+        },
+        "ASMI": {
+          "g1_test_n_pairs": 471,
+          "B1_bal_acc_test": 0.5,
+          "B2_bal_acc_test": 0.5,
+          "B1_acc_both_test": 0.0,
+          "B2_acc_both_test": 0.0,
+          "QHEART_acc_both_test": 0.9427
+        }
+      },
+      "interpretation": "B1=B2=0% acc_both for all attributes (expected: G1 pairs have opposite labels and identical question text, so any single-label predictor scores 0% on pairs). Individual balanced accuracy = 50% (chance). Q-HEART acc_both: NDT=46.7%, LAFB=82.9%, ASMI=94.3%. All Q-HEART values exceed the text-only ceiling of 0%, confirming the model must use the ECG signal to discriminate.",
+      "limitations": [
+        "G1 pairs use a single question template per attribute; B2 cannot exploit linguistic variation (all questions are identical).",
+        "B2 would be more informative for G3 (10 paraphrase templates) to test if Q-HEART's paraphrase inconsistency is predictable from text alone."
+      ]
+    },
+    "E4_probes": {
+      "description": "Linear probes (logistic regression) on internal representations.",
+      "config": {
+        "hooks": [
+          "ecg_conv",
+          "ecg_enc_full",
+          "ecg_enc_L0..L11",
+          "ecg_proj",
+          "postconv",
+          "postlinear",
+          "llm_L0..L15"
+        ],
+        "n_total": 5356,
+        "train_val_test": "732 / ~520 / ~550 per attribute",
+        "seeds_validation": "3 seeds [42, 123, 7]",
+        "permutation_control": "10 permutations within-patient"
+      },
+      "results": {
+        "NDT": {
+          "ecg_conv": {
+            "train_auc": 0.9137,
+            "test_auc": 0.5396,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.5456,
+            "test_auc_std": 0.0003,
+            "perm_auc_mean": 0.4953,
+            "perm_auc_std": 0.0175,
+            "gap_real_perm": 0.0503
+          },
+          "ecg_enc_full": {
+            "train_auc": 0.9963,
+            "test_auc": 0.9475,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9392,
+            "test_auc_std": 0.0002,
+            "perm_auc_mean": 0.4969,
+            "perm_auc_std": 0.0404,
+            "gap_real_perm": 0.4423
+          },
+          "ecg_enc_L0": {
+            "train_auc": 0.9943,
+            "test_auc": 0.9257,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9197,
+            "test_auc_std": 0.0004,
+            "perm_auc_mean": 0.4971,
+            "perm_auc_std": 0.0389,
+            "gap_real_perm": 0.4226
+          },
+          "ecg_enc_L6": {
+            "train_auc": 0.9992,
+            "test_auc": 0.9399,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9311,
+            "test_auc_std": 0.0004,
+            "perm_auc_mean": 0.5028,
+            "perm_auc_std": 0.0386,
+            "gap_real_perm": 0.4283
+          },
+          "ecg_enc_L11": {
+            "train_auc": 0.9951,
+            "test_auc": 0.9472,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9392,
+            "test_auc_std": 0.0002,
+            "perm_auc_mean": 0.4969,
+            "perm_auc_std": 0.0404,
+            "gap_real_perm": 0.4423
+          },
+          "ecg_proj": {
+            "train_auc": 0.9908,
+            "test_auc": 0.9538,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9503,
+            "test_auc_std": 0.0022,
+            "perm_auc_mean": 0.4754,
+            "perm_auc_std": 0.1387,
+            "gap_real_perm": 0.4749
+          },
+          "postconv": {
+            "train_auc": 1.0,
+            "test_auc": 0.8839,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.8768,
+            "test_auc_std": 0.0002,
+            "perm_auc_mean": 0.5035,
+            "perm_auc_std": 0.0289,
+            "gap_real_perm": 0.3733
+          },
+          "postlinear": {
+            "train_auc": 0.9999,
+            "test_auc": 0.8857,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.8804,
+            "test_auc_std": 0.0004,
+            "perm_auc_mean": 0.5008,
+            "perm_auc_std": 0.0293,
+            "gap_real_perm": 0.3796
+          },
+          "llm_L0": {
+            "train_auc": 0.9864,
+            "test_auc": 0.9452,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9293,
+            "test_auc_std": 0.0013,
+            "perm_auc_mean": 0.4361,
+            "perm_auc_std": 0.1073,
+            "gap_real_perm": 0.4932
+          },
+          "llm_L7": {
+            "train_auc": 0.9976,
+            "test_auc": 0.941,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.937,
+            "test_auc_std": 0.0004,
+            "perm_auc_mean": 0.4992,
+            "perm_auc_std": 0.0458,
+            "gap_real_perm": 0.4378
+          },
+          "llm_L15": {
+            "train_auc": 0.9935,
+            "test_auc": 0.9492,
+            "n_test": 550,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9316,
+            "test_auc_std": 0.0003,
+            "perm_auc_mean": 0.4876,
+            "perm_auc_std": 0.1157,
+            "gap_real_perm": 0.444
+          }
+        },
+        "LAFB": {
+          "ecg_conv": {
+            "train_auc": 0.9133,
+            "test_auc": 0.6242,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.5978,
+            "test_auc_std": 0.0004,
+            "perm_auc_mean": 0.5109,
+            "perm_auc_std": 0.0238,
+            "gap_real_perm": 0.0869
+          },
+          "ecg_enc_full": {
+            "train_auc": 1.0,
+            "test_auc": 0.998,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.998,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.5189,
+            "perm_auc_std": 0.0698,
+            "gap_real_perm": 0.4791
+          },
+          "ecg_enc_L0": {
+            "train_auc": 1.0,
+            "test_auc": 0.9941,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9952,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.5087,
+            "perm_auc_std": 0.0567,
+            "gap_real_perm": 0.4865
+          },
+          "ecg_enc_L6": {
+            "train_auc": 1.0,
+            "test_auc": 0.9967,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9966,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.5025,
+            "perm_auc_std": 0.0602,
+            "gap_real_perm": 0.4941
+          },
+          "ecg_enc_L11": {
+            "train_auc": 1.0,
+            "test_auc": 0.998,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.998,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.5189,
+            "perm_auc_std": 0.0698,
+            "gap_real_perm": 0.4791
+          },
+          "ecg_proj": {
+            "train_auc": 1.0,
+            "test_auc": 0.9959,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9962,
+            "test_auc_std": 0.0002,
+            "perm_auc_mean": 0.5464,
+            "perm_auc_std": 0.1859,
+            "gap_real_perm": 0.4498
+          },
+          "postconv": {
+            "train_auc": 1.0,
+            "test_auc": 0.9659,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9675,
+            "test_auc_std": 0.0003,
+            "perm_auc_mean": 0.5066,
+            "perm_auc_std": 0.0427,
+            "gap_real_perm": 0.4609
+          },
+          "postlinear": {
+            "train_auc": 1.0,
+            "test_auc": 0.9657,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9678,
+            "test_auc_std": 0.0002,
+            "perm_auc_mean": 0.4986,
+            "perm_auc_std": 0.0394,
+            "gap_real_perm": 0.4692
+          },
+          "llm_L0": {
+            "train_auc": 0.9999,
+            "test_auc": 0.9976,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9959,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.5089,
+            "perm_auc_std": 0.1582,
+            "gap_real_perm": 0.487
+          },
+          "llm_L7": {
+            "train_auc": 1.0,
+            "test_auc": 0.9978,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9978,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.5398,
+            "perm_auc_std": 0.0757,
+            "gap_real_perm": 0.458
+          },
+          "llm_L15": {
+            "train_auc": 0.9996,
+            "test_auc": 0.9963,
+            "n_test": 522,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9959,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.5529,
+            "perm_auc_std": 0.1198,
+            "gap_real_perm": 0.443
+          }
+        },
+        "ASMI": {
+          "ecg_conv": {
+            "train_auc": 0.9132,
+            "test_auc": 0.5235,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.506,
+            "test_auc_std": 0.0005,
+            "perm_auc_mean": 0.5023,
+            "perm_auc_std": 0.0271,
+            "gap_real_perm": 0.0037
+          },
+          "ecg_enc_full": {
+            "train_auc": 1.0,
+            "test_auc": 0.9988,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9989,
+            "test_auc_std": 0.0,
+            "perm_auc_mean": 0.474,
+            "perm_auc_std": 0.0689,
+            "gap_real_perm": 0.5249
+          },
+          "ecg_enc_L0": {
+            "train_auc": 1.0,
+            "test_auc": 0.9913,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.992,
+            "test_auc_std": 0.0002,
+            "perm_auc_mean": 0.4961,
+            "perm_auc_std": 0.0528,
+            "gap_real_perm": 0.4959
+          },
+          "ecg_enc_L6": {
+            "train_auc": 1.0,
+            "test_auc": 0.9977,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9978,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.4763,
+            "perm_auc_std": 0.055,
+            "gap_real_perm": 0.5215
+          },
+          "ecg_enc_L11": {
+            "train_auc": 1.0,
+            "test_auc": 0.9988,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9989,
+            "test_auc_std": 0.0,
+            "perm_auc_mean": 0.474,
+            "perm_auc_std": 0.0689,
+            "gap_real_perm": 0.5249
+          },
+          "ecg_proj": {
+            "train_auc": 1.0,
+            "test_auc": 0.9988,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.999,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.4484,
+            "perm_auc_std": 0.1147,
+            "gap_real_perm": 0.5506
+          },
+          "postconv": {
+            "train_auc": 1.0,
+            "test_auc": 0.949,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9446,
+            "test_auc_std": 0.0004,
+            "perm_auc_mean": 0.4941,
+            "perm_auc_std": 0.0282,
+            "gap_real_perm": 0.4505
+          },
+          "postlinear": {
+            "train_auc": 1.0,
+            "test_auc": 0.9564,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9513,
+            "test_auc_std": 0.0009,
+            "perm_auc_mean": 0.4985,
+            "perm_auc_std": 0.0414,
+            "gap_real_perm": 0.4528
+          },
+          "llm_L0": {
+            "train_auc": 0.9994,
+            "test_auc": 0.9965,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9972,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.4981,
+            "perm_auc_std": 0.1155,
+            "gap_real_perm": 0.4991
+          },
+          "llm_L7": {
+            "train_auc": 1.0,
+            "test_auc": 0.9989,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9987,
+            "test_auc_std": 0.0001,
+            "perm_auc_mean": 0.4535,
+            "perm_auc_std": 0.0839,
+            "gap_real_perm": 0.5452
+          },
+          "llm_L15": {
+            "train_auc": 0.9987,
+            "test_auc": 0.9973,
+            "n_test": 498,
+            "seeds": [
+              42,
+              123,
+              7
+            ],
+            "test_auc_mean": 0.9969,
+            "test_auc_std": 0.0,
+            "perm_auc_mean": 0.488,
+            "perm_auc_std": 0.1581,
+            "gap_real_perm": 0.5089
+          }
+        }
+      },
+      "key_findings": [
+        "ecg_conv: AUC~0.52-0.62 (near chance) for all attrs \u2014 raw conv features insufficient.",
+        "ecg_enc_L0+: AUC>0.92 for all attrs \u2014 M3AE transformer creates linearly separable representations.",
+        "LAFB/ASMI ecg_enc_L0+ AUC>0.994 \u2014 pathology strongly encoded.",
+        "NDT max AUC~0.954 \u2014 lower than LAFB/ASMI, consistent with low clinical specificity."
+      ],
+      "interpretation": "High test AUC indicates the attribute label is LINEARLY ACCESSIBLE in the representation. This does NOT imply the model uses that representation for prediction. The LAFB dissociation (G1 acc_both=82.9%, G3 consistency=46.7%, probe AUC>0.994) shows information can be encoded without being robustly used.",
+      "limitations": [
+        "Train AUC~1.0 is expected (high-dim separable space + logistic regression) but indicates possible overfitting in training metric; test AUC is the informative metric.",
+        "Probe accuracy is an upper bound on what a linear readout can achieve; it does not bound what the model's nonlinear decoder uses."
+      ]
+    },
+    "E5_patching": {
+      "description": "Activation patching: replace ECG representation of host with donor's.",
+      "config": {
+        "hooks": [
+          "ecg_enc_L0",
+          "ecg_enc_L11",
+          "ecg_proj",
+          "llm_L0",
+          "llm_L15"
+        ],
+        "pairs_per_attr_group": 50,
+        "directions": [
+          "A_to_B",
+          "B_to_A"
+        ],
+        "groups": [
+          "G1_opposite (opposite labels)",
+          "G2_samelabel (control: same label)"
+        ],
+        "splits": "val+test mixed (see note_exploratory)"
+      },
+      "results": {
+        "identity": {
+          "n": 60,
+          "ok_rate": 1.0,
+          "max_abs_delta_yes": 0.0,
+          "note": "Full identity: patch donor=host, verify scores are identical."
+        },
+        "by_attr": {
+          "NDT": {
+            "G1_opposite": {
+              "test_exploratory": {
+                "n_unique_pairs": 46,
+                "n_patients": 45,
+                "match_donor": {
+                  "k": 32,
+                  "rate": 0.6957,
+                  "wilson_95ci": [
+                    0.5519,
+                    0.8092
+                  ],
+                  "boot_patient_95ci": [
+                    0.5556,
+                    0.8261
+                  ]
+                },
+                "flip_to_donor": {
+                  "k": 17,
+                  "rate": 0.3696,
+                  "wilson_95ci": [
+                    0.2452,
+                    0.514
+                  ],
+                  "boot_patient_95ci": [
+                    0.2222,
+                    0.5208
+                  ]
+                },
+                "margin_shift": {
+                  "k": 44,
+                  "rate": 0.9565,
+                  "wilson_95ci": [
+                    0.8547,
+                    0.988
+                  ],
+                  "boot_patient_95ci": [
+                    0.8889,
+                    1.0
+                  ]
+                },
+                "delta_margin": {
+                  "mean": 2.106,
+                  "boot_patient_95ci": [
+                    1.668,
+                    2.547
+                  ]
+                }
+              },
+              "val_exploratory": {
+                "n_unique_pairs": 54,
+                "flip_to_donor": {
+                  "k": 30,
+                  "rate": 0.5556,
+                  "wilson_95ci": [
+                    0.4238,
+                    0.68
+                  ],
+                  "boot_patient_95ci": [
+                    0.4182,
+                    0.6981
+                  ]
+                }
+              }
+            },
+            "G2_samelabel": {
+              "test_exploratory": {
+                "n_unique_pairs": 50,
+                "n_patients": 49,
+                "match_donor": {
+                  "k": 36,
+                  "rate": 0.72,
+                  "wilson_95ci": [
+                    0.5833,
+                    0.8253
+                  ],
+                  "boot_patient_95ci": [
+                    0.5918,
+                    0.84
+                  ]
+                },
+                "flip_to_donor": {
+                  "k": 7,
+                  "rate": 0.14,
+                  "wilson_95ci": [
+                    0.0695,
+                    0.2619
+                  ],
+                  "boot_patient_95ci": [
+                    0.0408,
+                    0.24
+                  ]
+                },
+                "margin_shift": {
+                  "k": 26,
+                  "rate": 0.52,
+                  "wilson_95ci": [
+                    0.3851,
+                    0.652
+                  ],
+                  "boot_patient_95ci": [
+                    0.3725,
+                    0.66
+                  ]
+                },
+                "delta_margin": {
+                  "mean": -0.012,
+                  "boot_patient_95ci": [
+                    -0.425,
+                    0.406
+                  ]
+                }
+              },
+              "val_exploratory": {
+                "n_unique_pairs": 50,
+                "flip_to_donor": {
+                  "k": 4,
+                  "rate": 0.08,
+                  "wilson_95ci": [
+                    0.0315,
+                    0.1884
+                  ],
+                  "boot_patient_95ci": [
+                    0.02,
+                    0.16
+                  ]
+                }
+              }
+            }
+          },
+          "LAFB": {
+            "G1_opposite": {
+              "test_exploratory": {
+                "n_unique_pairs": 50,
+                "n_patients": 47,
+                "match_donor": {
+                  "k": 47,
+                  "rate": 0.94,
+                  "wilson_95ci": [
+                    0.8378,
+                    0.9794
+                  ],
+                  "boot_patient_95ci": [
+                    0.8654,
+                    1.0
+                  ]
+                },
+                "flip_to_donor": {
+                  "k": 44,
+                  "rate": 0.88,
+                  "wilson_95ci": [
+                    0.7619,
+                    0.9438
+                  ],
+                  "boot_patient_95ci": [
+                    0.78,
+                    0.9615
+                  ]
+                },
+                "margin_shift": {
+                  "k": 50,
+                  "rate": 1.0,
+                  "wilson_95ci": [
+                    0.9286,
+                    1.0
+                  ],
+                  "boot_patient_95ci": [
+                    1.0,
+                    1.0
+                  ]
+                },
+                "delta_margin": {
+                  "mean": 4.683,
+                  "boot_patient_95ci": [
+                    4.112,
+                    5.193
+                  ]
+                }
+              },
+              "val_exploratory": {
+                "n_unique_pairs": 50,
+                "flip_to_donor": {
+                  "k": 42,
+                  "rate": 0.84,
+                  "wilson_95ci": [
+                    0.7149,
+                    0.9166
+                  ],
+                  "boot_patient_95ci": [
+                    0.7255,
+                    0.94
+                  ]
+                }
+              }
+            },
+            "G2_samelabel": {
+              "test_exploratory": {
+                "n_unique_pairs": 44,
+                "n_patients": 44,
+                "match_donor": {
+                  "k": 43,
+                  "rate": 0.9773,
+                  "wilson_95ci": [
+                    0.8819,
+                    0.996
+                  ],
+                  "boot_patient_95ci": [
+                    0.9318,
+                    1.0
+                  ]
+                },
+                "flip_to_donor": {
+                  "k": 1,
+                  "rate": 0.0227,
+                  "wilson_95ci": [
+                    0.004,
+                    0.1181
+                  ],
+                  "boot_patient_95ci": [
+                    0.0,
+                    0.0682
+                  ]
+                },
+                "margin_shift": {
+                  "k": 21,
+                  "rate": 0.4773,
+                  "wilson_95ci": [
+                    0.3375,
+                    0.6206
+                  ],
+                  "boot_patient_95ci": [
+                    0.3409,
+                    0.6136
+                  ]
+                },
+                "delta_margin": {
+                  "mean": 0.004,
+                  "boot_patient_95ci": [
+                    -0.418,
+                    0.437
+                  ]
+                }
+              },
+              "val_exploratory": {
+                "n_unique_pairs": 56,
+                "flip_to_donor": {
+                  "k": 4,
+                  "rate": 0.0714,
+                  "wilson_95ci": [
+                    0.0281,
+                    0.1698
+                  ],
+                  "boot_patient_95ci": [
+                    0.0175,
+                    0.1455
+                  ]
+                }
+              }
+            }
+          },
+          "ASMI": {
+            "G1_opposite": {
+              "test_exploratory": {
+                "n_unique_pairs": 50,
+                "n_patients": 50,
+                "match_donor": {
+                  "k": 48,
+                  "rate": 0.96,
+                  "wilson_95ci": [
+                    0.8654,
+                    0.989
+                  ],
+                  "boot_patient_95ci": [
+                    0.9,
+                    1.0
+                  ]
+                },
+                "flip_to_donor": {
+                  "k": 46,
+                  "rate": 0.92,
+                  "wilson_95ci": [
+                    0.8116,
+                    0.9685
+                  ],
+                  "boot_patient_95ci": [
+                    0.84,
+                    0.98
+                  ]
+                },
+                "margin_shift": {
+                  "k": 50,
+                  "rate": 1.0,
+                  "wilson_95ci": [
+                    0.9286,
+                    1.0
+                  ],
+                  "boot_patient_95ci": [
+                    1.0,
+                    1.0
+                  ]
+                },
+                "delta_margin": {
+                  "mean": 4.697,
+                  "boot_patient_95ci": [
+                    4.211,
+                    5.163
+                  ]
+                }
+              },
+              "val_exploratory": {
+                "n_unique_pairs": 50,
+                "flip_to_donor": {
+                  "k": 46,
+                  "rate": 0.92,
+                  "wilson_95ci": [
+                    0.8116,
+                    0.9685
+                  ],
+                  "boot_patient_95ci": [
+                    0.8333,
+                    0.9808
+                  ]
+                }
+              }
+            },
+            "G2_samelabel": {
+              "test_exploratory": {
+                "n_unique_pairs": 50,
+                "n_patients": 50,
+                "match_donor": {
+                  "k": 48,
+                  "rate": 0.96,
+                  "wilson_95ci": [
+                    0.8654,
+                    0.989
+                  ],
+                  "boot_patient_95ci": [
+                    0.9,
+                    1.0
+                  ]
+                },
+                "flip_to_donor": {
+                  "k": 2,
+                  "rate": 0.04,
+                  "wilson_95ci": [
+                    0.011,
+                    0.1346
+                  ],
+                  "boot_patient_95ci": [
+                    0.0,
+                    0.1
+                  ]
+                },
+                "margin_shift": {
+                  "k": 23,
+                  "rate": 0.46,
+                  "wilson_95ci": [
+                    0.3297,
+                    0.596
+                  ],
+                  "boot_patient_95ci": [
+                    0.32,
+                    0.6
+                  ]
+                },
+                "delta_margin": {
+                  "mean": -0.006,
+                  "boot_patient_95ci": [
+                    -0.466,
+                    0.462
+                  ]
+                }
+              },
+              "val_exploratory": {
+                "n_unique_pairs": 50,
+                "flip_to_donor": {
+                  "k": 1,
+                  "rate": 0.02,
+                  "wilson_95ci": [
+                    0.0035,
+                    0.105
+                  ],
+                  "boot_patient_95ci": [
+                    0.0,
+                    0.06
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "null_comparison": {
+          "NDT": {
+            "G1_flip_to_donor": {
+              "k": 17,
+              "rate": 0.3696,
+              "wilson_95ci": [
+                0.2452,
+                0.514
+              ],
+              "boot_patient_95ci": [
+                0.2222,
+                0.5208
+              ]
+            },
+            "G2_flip_to_donor": {
+              "k": 7,
+              "rate": 0.14,
+              "wilson_95ci": [
+                0.0695,
+                0.2619
+              ],
+              "boot_patient_95ci": [
+                0.0408,
+                0.24
+              ]
+            },
+            "delta_G1_minus_G2": 0.2296,
+            "note": "G2 (same label) provides the null: how often does random patching flip the prediction toward the donor when both have the same label? If G1 is not substantially above G2, the causal effect is weak."
+          },
+          "LAFB": {
+            "G1_flip_to_donor": {
+              "k": 44,
+              "rate": 0.88,
+              "wilson_95ci": [
+                0.7619,
+                0.9438
+              ],
+              "boot_patient_95ci": [
+                0.78,
+                0.9615
+              ]
+            },
+            "G2_flip_to_donor": {
+              "k": 1,
+              "rate": 0.0227,
+              "wilson_95ci": [
+                0.004,
+                0.1181
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.0682
+              ]
+            },
+            "delta_G1_minus_G2": 0.8573,
+            "note": "G2 (same label) provides the null: how often does random patching flip the prediction toward the donor when both have the same label? If G1 is not substantially above G2, the causal effect is weak."
+          },
+          "ASMI": {
+            "G1_flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "G2_flip_to_donor": {
+              "k": 2,
+              "rate": 0.04,
+              "wilson_95ci": [
+                0.011,
+                0.1346
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.1
+              ]
+            },
+            "delta_G1_minus_G2": 0.88,
+            "note": "G2 (same label) provides the null: how often does random patching flip the prediction toward the donor when both have the same label? If G1 is not substantially above G2, the causal effect is weak."
+          }
+        },
+        "coverage": {
+          "obtained": 3000,
+          "expected": 3000
+        },
+        "failures": 0,
+        "note_uniformity": "All 5 hooks produce nearly identical flip rates. This does NOT mean causality is uniform across layers. Full-state replacement at any hook transports the donor's complete representation to all downstream modules, making layer localization impossible with this replacement design alone.",
+        "note_exploratory": "Val and test splits were mixed in the original patching run (val=1550, test=1450 of 3000 records). These results are presented as exploratory. Test-only results (n~46-50 unique pairs per attr/group) are shown separately."
+      },
+      "key_findings": [
+        "LAFB G1 test flip_to_donor=0.880 CI_boot=[0.780, 0.962]; G2=0.023 CI=[0.00, 0.068]. Delta=+0.857 \u2014 strong causal signal.",
+        "ASMI G1 test flip_to_donor=0.920 CI=[0.840, 0.980]; G2=0.040. Delta=+0.880.",
+        "NDT G1 test flip_to_donor=0.370 CI=[0.222, 0.521]; G2=0.140 CI=[0.041, 0.240]. Delta=+0.230 \u2014 modest differential; weaker causal signal.",
+        "All 5 hooks produce near-identical results (594/600 pairs unanimous).",
+        "Identity check: 60/60 OK, max|delta|=0.0."
+      ]
+    },
+    "E7_uncertainty": {
+      "description": "Patient-level bootstrap CIs for G1/G2/G3 behavioral metrics. Cluster = patient_id. Paraphrases from the same ECG are not independent.",
+      "config": {
+        "n_boot": 10000,
+        "metrics": [
+          "G1_acc_both (test)",
+          "G2_consistency (test)",
+          "G3_consistency (ALL)",
+          "G3_correctness (ALL)",
+          "G3_consistency (test)",
+          "G3_correctness (test)"
+        ],
+        "note_g3": "G3 consistency here = fraction of ECGs with unanimous agreement across all 10 paraphrase templates (strict definition). bootstrap_patients.json uses pairwise consistency (C(10,2) pairs per ECG), which gives higher values and a different metric. The confidence_intervals.json values are the thesis-reported metric."
+      },
+      "results": [
+        {
+          "attr": "NDT",
+          "metric": "G1_acc_both",
+          "split": "test",
+          "n_pairs": 514,
+          "n_patients": 299,
+          "n_skipped": 0,
+          "point": 0.4669,
+          "wilson_95ci": [
+            0.4242,
+            0.5101
+          ],
+          "boot_patient_95ci": [
+            0.4156,
+            0.5198
+          ],
+          "note": "Cluster = min(pid_A, pid_B). Un paciente puede aparecer en m\u00c3\u00baltiples pares."
+        },
+        {
+          "attr": "NDT",
+          "metric": "G2_consistency",
+          "split": "test",
+          "n_pairs": 190,
+          "n_patients": 185,
+          "n_skipped": 0,
+          "point": 0.7316,
+          "wilson_95ci": [
+            0.6644,
+            0.7895
+          ],
+          "boot_patient_95ci": [
+            0.6684,
+            0.7914
+          ]
+        },
+        {
+          "attr": "NDT",
+          "metric": "G3_ALL",
+          "n_pairs": 89910,
+          "n_patients": 8424,
+          "n_skipped": 0,
+          "consistency": {
+            "point": 0.8163,
+            "wilson_95ci": [
+              0.8138,
+              0.8188
+            ],
+            "boot_patient_95ci": [
+              0.8113,
+              0.8215
+            ]
+          },
+          "correctness": {
+            "point": 0.6325,
+            "wilson_95ci": [
+              0.6302,
+              0.6347
+            ],
+            "boot_patient_95ci": [
+              0.6239,
+              0.641
+            ]
+          },
+          "note": "Cluster = patient_id. Par\u00c3\u00a1frasis del mismo ECG no son independientes."
+        },
+        {
+          "attr": "NDT",
+          "metric": "G3_test",
+          "n_pairs": 9020,
+          "n_patients": 835,
+          "n_skipped": 0,
+          "consistency": {
+            "point": 0.8242,
+            "wilson_95ci": [
+              0.8162,
+              0.8319
+            ],
+            "boot_patient_95ci": [
+              0.8069,
+              0.8396
+            ]
+          },
+          "correctness": {
+            "point": 0.6242,
+            "wilson_95ci": [
+              0.6171,
+              0.6312
+            ],
+            "boot_patient_95ci": [
+              0.5969,
+              0.6508
+            ]
+          },
+          "note": "Cluster = patient_id. Par\u00c3\u00a1frasis del mismo ECG no son independientes."
+        },
+        {
+          "attr": "LAFB",
+          "metric": "G1_acc_both",
+          "split": "test",
+          "n_pairs": 491,
+          "n_patients": 259,
+          "n_skipped": 0,
+          "point": 0.8289,
+          "wilson_95ci": [
+            0.7931,
+            0.8596
+          ],
+          "boot_patient_95ci": [
+            0.7873,
+            0.8682
+          ],
+          "note": "Cluster = min(pid_A, pid_B). Un paciente puede aparecer en m\u00c3\u00baltiples pares."
+        },
+        {
+          "attr": "LAFB",
+          "metric": "G2_consistency",
+          "split": "test",
+          "n_pairs": 179,
+          "n_patients": 173,
+          "n_skipped": 0,
+          "point": 0.8603,
+          "wilson_95ci": [
+            0.802,
+            0.9036
+          ],
+          "boot_patient_95ci": [
+            0.8068,
+            0.9101
+          ]
+        },
+        {
+          "attr": "LAFB",
+          "metric": "G3_ALL",
+          "n_pairs": 87380,
+          "n_patients": 8195,
+          "n_skipped": 0,
+          "consistency": {
+            "point": 0.7415,
+            "wilson_95ci": [
+              0.7386,
+              0.7444
+            ],
+            "boot_patient_95ci": [
+              0.736,
+              0.7471
+            ]
+          },
+          "correctness": {
+            "point": 0.7193,
+            "wilson_95ci": [
+              0.7172,
+              0.7214
+            ],
+            "boot_patient_95ci": [
+              0.7127,
+              0.7261
+            ]
+          },
+          "note": "Cluster = patient_id. Par\u00c3\u00a1frasis del mismo ECG no son independientes."
+        },
+        {
+          "attr": "LAFB",
+          "metric": "G3_test",
+          "n_pairs": 8770,
+          "n_patients": 814,
+          "n_skipped": 0,
+          "consistency": {
+            "point": 0.743,
+            "wilson_95ci": [
+              0.7337,
+              0.752
+            ],
+            "boot_patient_95ci": [
+              0.7257,
+              0.7594
+            ]
+          },
+          "correctness": {
+            "point": 0.72,
+            "wilson_95ci": [
+              0.7133,
+              0.7266
+            ],
+            "boot_patient_95ci": [
+              0.6979,
+              0.7418
+            ]
+          },
+          "note": "Cluster = patient_id. Par\u00c3\u00a1frasis del mismo ECG no son independientes."
+        },
+        {
+          "attr": "ASMI",
+          "metric": "G1_acc_both",
+          "split": "test",
+          "n_pairs": 471,
+          "n_patients": 262,
+          "n_skipped": 0,
+          "point": 0.9427,
+          "wilson_95ci": [
+            0.9179,
+            0.9603
+          ],
+          "boot_patient_95ci": [
+            0.9204,
+            0.963
+          ],
+          "note": "Cluster = min(pid_A, pid_B). Un paciente puede aparecer en m\u00c3\u00baltiples pares."
+        },
+        {
+          "attr": "ASMI",
+          "metric": "G2_consistency",
+          "split": "test",
+          "n_pairs": 169,
+          "n_patients": 165,
+          "n_skipped": 0,
+          "point": 0.9112,
+          "wilson_95ci": [
+            0.8587,
+            0.9455
+          ],
+          "boot_patient_95ci": [
+            0.8639,
+            0.9521
+          ]
+        },
+        {
+          "attr": "ASMI",
+          "metric": "G3_ALL",
+          "n_pairs": 86940,
+          "n_patients": 8089,
+          "n_skipped": 0,
+          "consistency": {
+            "point": 0.8592,
+            "wilson_95ci": [
+              0.8569,
+              0.8615
+            ],
+            "boot_patient_95ci": [
+              0.8543,
+              0.8639
+            ]
+          },
+          "correctness": {
+            "point": 0.8699,
+            "wilson_95ci": [
+              0.8683,
+              0.8715
+            ],
+            "boot_patient_95ci": [
+              0.8647,
+              0.8749
+            ]
+          },
+          "note": "Cluster = patient_id. Par\u00c3\u00a1frasis del mismo ECG no son independientes."
+        },
+        {
+          "attr": "ASMI",
+          "metric": "G3_test",
+          "n_pairs": 8590,
+          "n_patients": 787,
+          "n_skipped": 0,
+          "consistency": {
+            "point": 0.8582,
+            "wilson_95ci": [
+              0.8507,
+              0.8654
+            ],
+            "boot_patient_95ci": [
+              0.843,
+              0.8733
+            ]
+          },
+          "correctness": {
+            "point": 0.8738,
+            "wilson_95ci": [
+              0.8688,
+              0.8787
+            ],
+            "boot_patient_95ci": [
+              0.8578,
+              0.8891
+            ]
+          },
+          "note": "Cluster = patient_id. Par\u00c3\u00a1frasis del mismo ECG no son independientes."
+        }
+      ]
+    }
+  },
+  "global_limitations": [
+    "Negative ECGs use NORM=100%, which may inflate accuracy if the model detects any abnormality rather than the specific attribute.",
+    "Q-HEART checkpoint origin unknown; contamination with PTB-XL training data cannot be excluded.",
+    "Patching uniformity across hooks does not imply uniform causality; full-state replacement transports all downstream information.",
+    "NDT G1 flip_to_donor (~37-47%) must be interpreted relative to G2 control (~14-23%), not against a 50% null, since the baseline rate depends on the model's prior.",
+    "G3 consistency metric (unanimous agreement across 10 paraphrases) differs from pairwise agreement; both are reported in different output files.",
+    "Val and test splits were mixed in the patching run; test-only results have small n (~46-50)."
+  ]
+}

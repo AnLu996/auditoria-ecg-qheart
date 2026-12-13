@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-06T07:30:03.713458",
+  "data_dir": "E:\\UNSA\\Tesis\\Tesis ahora si final final\\experimentos\\paso1_viabilidad\\data",
+  "qheart_downloaded": {
+    "config.json": 0.0,
+    "configuration_qheart.py": 0.0,
+    "modeling_qheart.py": 0.05,
+    "pytorch_model.bin": 5.301
+  },
+  "qheart_errors": {},
+  "qheart_ok": true,
+  "ptbxl_sample_records": [
+    "00001_hr",
+    "00002_hr"
+  ],
+  "ptbxl_sample_errors": [],
+  "ptbxl_sample_ok": true,
+  "tokenizer_in_qheart": [],
+  "tokenizer_ok": false
+}

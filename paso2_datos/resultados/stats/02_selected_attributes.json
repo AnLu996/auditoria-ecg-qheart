@@ -1,0 +1,23 @@
+[
+  {
+    "attr": "NDT",
+    "name": "non-diagnostic T-wave changes",
+    "n_pos": 1820,
+    "n_neg": 7171,
+    "viable": true
+  },
+  {
+    "attr": "LAFB",
+    "name": "left anterior fascicular block",
+    "n_pos": 1580,
+    "n_neg": 7158,
+    "viable": true
+  },
+  {
+    "attr": "ASMI",
+    "name": "anteroseptal myocardial infarction",
+    "n_pos": 1522,
+    "n_neg": 7172,
+    "viable": true
+  }
+]

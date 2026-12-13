@@ -1,0 +1,74 @@
+{
+  "version": "v2",
+  "seed": 42,
+  "attributes": [
+    {
+      "attr": "NDT",
+      "name": "non-diagnostic T-wave changes",
+      "G1_pairs": 1694,
+      "G2_pairs": 1909,
+      "G3_pairs": 89910,
+      "total_pairs": 93513,
+      "G2_by_split": {
+        "train": 1529,
+        "val": 190,
+        "test": 190
+      },
+      "patient_overlap": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "patients_train": 6745,
+        "patients_val": 844,
+        "patients_test": 835
+      }
+    },
+    {
+      "attr": "LAFB",
+      "name": "left anterior fascicular block",
+      "G1_pairs": 1647,
+      "G2_pairs": 1789,
+      "G3_pairs": 87380,
+      "total_pairs": 90816,
+      "G2_by_split": {
+        "test": 179,
+        "val": 178,
+        "train": 1432
+      },
+      "patient_overlap": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "patients_train": 6554,
+        "patients_val": 827,
+        "patients_test": 814
+      }
+    },
+    {
+      "attr": "ASMI",
+      "name": "anteroseptal myocardial infarction",
+      "G1_pairs": 1626,
+      "G2_pairs": 1761,
+      "G3_pairs": 86940,
+      "total_pairs": 90327,
+      "G2_by_split": {
+        "val": 178,
+        "train": 1414,
+        "test": 169
+      },
+      "patient_overlap": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "patients_train": 6478,
+        "patients_val": 824,
+        "patients_test": 787
+      }
+    }
+  ],
+  "total_pairs": 274656,
+  "unique_ecg_ids": 11649,
+  "protocol": "PTB-XL-derived pilot (no ECG-QA oficial)",
+  "negatives_definition": "NORM=100% and attr=0",
+  "bias_risk": "negatives are strictly normal ECGs; may detect any abnormality"
+}

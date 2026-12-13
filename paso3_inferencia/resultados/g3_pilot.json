@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "split": "train",
+  "n_per_class": 15,
+  "attributes": {
+    "NDT": {
+      "total": 30,
+      "consistent": 24,
+      "correct": 18,
+      "consistency": 0.8,
+      "correctness": 0.6
+    },
+    "LAFB": {
+      "total": 30,
+      "consistent": 21,
+      "correct": 20,
+      "consistency": 0.7,
+      "correctness": 0.6667
+    },
+    "ASMI": {
+      "total": 30,
+      "consistent": 23,
+      "correct": 23,
+      "consistency": 0.7667,
+      "correctness": 0.7667
+    }
+  }
+}

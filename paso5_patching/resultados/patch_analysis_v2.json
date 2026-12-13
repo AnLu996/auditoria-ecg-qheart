@@ -1,0 +1,3551 @@
+{
+  "description": "Patching analysis with patient-level bootstrap CI. Val split is exploratory; test split is confirmatory. Three effect metrics reported: match_donor (prediction = donor label), flip_to_donor (prediction changed toward donor label), margin_shift (margin increased toward donor label). Uniformity note: equal flip rates across hooks do NOT imply all hooks contribute equally causally. Full-state replacement transports all downstream information from the donor, making hook-level localization impossible with this method alone.",
+  "coverage": {
+    "obtained": 3000,
+    "expected": 3000
+  },
+  "failures": 0,
+  "identity_check": {
+    "n": 60,
+    "identity_ok": 60,
+    "identity_ok_rate": 1.0,
+    "max_abs_delta_yes": 0.0,
+    "max_abs_delta_no": 0.0,
+    "per_hook": {
+      "ecg_enc_L0": {
+        "ok": 12,
+        "n": 12
+      },
+      "ecg_enc_L11": {
+        "ok": 12,
+        "n": 12
+      },
+      "ecg_proj": {
+        "ok": 12,
+        "n": 12
+      },
+      "llm_L0": {
+        "ok": 12,
+        "n": 12
+      },
+      "llm_L15": {
+        "ok": 12,
+        "n": 12
+      }
+    }
+  },
+  "analysis": {
+    "NDT": {
+      "G1_opposite": {
+        "val": {
+          "ecg_enc_L0": {
+            "n": 54,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 41,
+              "rate": 0.7593,
+              "wilson_95ci": [
+                0.6305,
+                0.8536
+              ],
+              "boot_patient_95ci": [
+                0.6296,
+                0.8846
+              ]
+            },
+            "flip_to_donor": {
+              "k": 30,
+              "rate": 0.5556,
+              "wilson_95ci": [
+                0.4238,
+                0.68
+              ],
+              "boot_patient_95ci": [
+                0.4182,
+                0.6981
+              ]
+            },
+            "margin_shift": {
+              "k": 52,
+              "rate": 0.963,
+              "wilson_95ci": [
+                0.8746,
+                0.9898
+              ],
+              "boot_patient_95ci": [
+                0.9107,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.464,
+              "boot_patient_95ci": [
+                2.006,
+                2.928
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 54,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 41,
+              "rate": 0.7593,
+              "wilson_95ci": [
+                0.6305,
+                0.8536
+              ],
+              "boot_patient_95ci": [
+                0.6296,
+                0.8846
+              ]
+            },
+            "flip_to_donor": {
+              "k": 30,
+              "rate": 0.5556,
+              "wilson_95ci": [
+                0.4238,
+                0.68
+              ],
+              "boot_patient_95ci": [
+                0.4182,
+                0.6981
+              ]
+            },
+            "margin_shift": {
+              "k": 52,
+              "rate": 0.963,
+              "wilson_95ci": [
+                0.8746,
+                0.9898
+              ],
+              "boot_patient_95ci": [
+                0.9107,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.464,
+              "boot_patient_95ci": [
+                2.006,
+                2.928
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 54,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 41,
+              "rate": 0.7593,
+              "wilson_95ci": [
+                0.6305,
+                0.8536
+              ],
+              "boot_patient_95ci": [
+                0.6296,
+                0.8846
+              ]
+            },
+            "flip_to_donor": {
+              "k": 30,
+              "rate": 0.5556,
+              "wilson_95ci": [
+                0.4238,
+                0.68
+              ],
+              "boot_patient_95ci": [
+                0.4182,
+                0.6981
+              ]
+            },
+            "margin_shift": {
+              "k": 52,
+              "rate": 0.963,
+              "wilson_95ci": [
+                0.8746,
+                0.9898
+              ],
+              "boot_patient_95ci": [
+                0.9107,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.464,
+              "boot_patient_95ci": [
+                2.006,
+                2.928
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 54,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 43,
+              "rate": 0.7963,
+              "wilson_95ci": [
+                0.671,
+                0.8823
+              ],
+              "boot_patient_95ci": [
+                0.6667,
+                0.92
+              ]
+            },
+            "flip_to_donor": {
+              "k": 32,
+              "rate": 0.5926,
+              "wilson_95ci": [
+                0.4597,
+                0.7132
+              ],
+              "boot_patient_95ci": [
+                0.4528,
+                0.7308
+              ]
+            },
+            "margin_shift": {
+              "k": 52,
+              "rate": 0.963,
+              "wilson_95ci": [
+                0.8746,
+                0.9898
+              ],
+              "boot_patient_95ci": [
+                0.9107,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.472,
+              "boot_patient_95ci": [
+                2.012,
+                2.941
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 54,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 43,
+              "rate": 0.7963,
+              "wilson_95ci": [
+                0.671,
+                0.8823
+              ],
+              "boot_patient_95ci": [
+                0.6667,
+                0.92
+              ]
+            },
+            "flip_to_donor": {
+              "k": 32,
+              "rate": 0.5926,
+              "wilson_95ci": [
+                0.4597,
+                0.7132
+              ],
+              "boot_patient_95ci": [
+                0.4528,
+                0.7308
+              ]
+            },
+            "margin_shift": {
+              "k": 52,
+              "rate": 0.963,
+              "wilson_95ci": [
+                0.8746,
+                0.9898
+              ],
+              "boot_patient_95ci": [
+                0.9107,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.472,
+              "boot_patient_95ci": [
+                2.012,
+                2.941
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 54,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 41,
+              "rate": 0.7593,
+              "wilson_95ci": [
+                0.6305,
+                0.8536
+              ],
+              "boot_patient_95ci": [
+                0.6296,
+                0.8846
+              ]
+            },
+            "flip_to_donor": {
+              "k": 30,
+              "rate": 0.5556,
+              "wilson_95ci": [
+                0.4238,
+                0.68
+              ],
+              "boot_patient_95ci": [
+                0.4182,
+                0.6981
+              ]
+            },
+            "margin_shift": {
+              "k": 52,
+              "rate": 0.963,
+              "wilson_95ci": [
+                0.8746,
+                0.9898
+              ],
+              "boot_patient_95ci": [
+                0.9107,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.464,
+              "boot_patient_95ci": [
+                2.006,
+                2.928
+              ]
+            }
+          }
+        },
+        "test": {
+          "ecg_enc_L0": {
+            "n": 46,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 32,
+              "rate": 0.6957,
+              "wilson_95ci": [
+                0.5519,
+                0.8092
+              ],
+              "boot_patient_95ci": [
+                0.5556,
+                0.8261
+              ]
+            },
+            "flip_to_donor": {
+              "k": 17,
+              "rate": 0.3696,
+              "wilson_95ci": [
+                0.2452,
+                0.514
+              ],
+              "boot_patient_95ci": [
+                0.2222,
+                0.5208
+              ]
+            },
+            "margin_shift": {
+              "k": 44,
+              "rate": 0.9565,
+              "wilson_95ci": [
+                0.8547,
+                0.988
+              ],
+              "boot_patient_95ci": [
+                0.8889,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.106,
+              "boot_patient_95ci": [
+                1.668,
+                2.547
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 46,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 32,
+              "rate": 0.6957,
+              "wilson_95ci": [
+                0.5519,
+                0.8092
+              ],
+              "boot_patient_95ci": [
+                0.5556,
+                0.8261
+              ]
+            },
+            "flip_to_donor": {
+              "k": 17,
+              "rate": 0.3696,
+              "wilson_95ci": [
+                0.2452,
+                0.514
+              ],
+              "boot_patient_95ci": [
+                0.2222,
+                0.5208
+              ]
+            },
+            "margin_shift": {
+              "k": 44,
+              "rate": 0.9565,
+              "wilson_95ci": [
+                0.8547,
+                0.988
+              ],
+              "boot_patient_95ci": [
+                0.8889,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.106,
+              "boot_patient_95ci": [
+                1.668,
+                2.547
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 46,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 32,
+              "rate": 0.6957,
+              "wilson_95ci": [
+                0.5519,
+                0.8092
+              ],
+              "boot_patient_95ci": [
+                0.5556,
+                0.8261
+              ]
+            },
+            "flip_to_donor": {
+              "k": 17,
+              "rate": 0.3696,
+              "wilson_95ci": [
+                0.2452,
+                0.514
+              ],
+              "boot_patient_95ci": [
+                0.2222,
+                0.5208
+              ]
+            },
+            "margin_shift": {
+              "k": 44,
+              "rate": 0.9565,
+              "wilson_95ci": [
+                0.8547,
+                0.988
+              ],
+              "boot_patient_95ci": [
+                0.8889,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.106,
+              "boot_patient_95ci": [
+                1.668,
+                2.547
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 46,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 31,
+              "rate": 0.6739,
+              "wilson_95ci": [
+                0.5297,
+                0.7913
+              ],
+              "boot_patient_95ci": [
+                0.5333,
+                0.8085
+              ]
+            },
+            "flip_to_donor": {
+              "k": 16,
+              "rate": 0.3478,
+              "wilson_95ci": [
+                0.2268,
+                0.4923
+              ],
+              "boot_patient_95ci": [
+                0.2,
+                0.4894
+              ]
+            },
+            "margin_shift": {
+              "k": 46,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9229,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.139,
+              "boot_patient_95ci": [
+                1.704,
+                2.577
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 46,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 31,
+              "rate": 0.6739,
+              "wilson_95ci": [
+                0.5297,
+                0.7913
+              ],
+              "boot_patient_95ci": [
+                0.5333,
+                0.8085
+              ]
+            },
+            "flip_to_donor": {
+              "k": 16,
+              "rate": 0.3478,
+              "wilson_95ci": [
+                0.2268,
+                0.4923
+              ],
+              "boot_patient_95ci": [
+                0.2,
+                0.4894
+              ]
+            },
+            "margin_shift": {
+              "k": 46,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9229,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.139,
+              "boot_patient_95ci": [
+                1.704,
+                2.577
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 46,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 32,
+              "rate": 0.6957,
+              "wilson_95ci": [
+                0.5519,
+                0.8092
+              ],
+              "boot_patient_95ci": [
+                0.5556,
+                0.8261
+              ]
+            },
+            "flip_to_donor": {
+              "k": 17,
+              "rate": 0.3696,
+              "wilson_95ci": [
+                0.2452,
+                0.514
+              ],
+              "boot_patient_95ci": [
+                0.2222,
+                0.5208
+              ]
+            },
+            "margin_shift": {
+              "k": 44,
+              "rate": 0.9565,
+              "wilson_95ci": [
+                0.8547,
+                0.988
+              ],
+              "boot_patient_95ci": [
+                0.8889,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 2.106,
+              "boot_patient_95ci": [
+                1.668,
+                2.547
+              ]
+            }
+          }
+        }
+      },
+      "G2_samelabel": {
+        "val": {
+          "ecg_enc_L0": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.08,
+              "wilson_95ci": [
+                0.0315,
+                0.1884
+              ],
+              "boot_patient_95ci": [
+                0.02,
+                0.16
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.004,
+              "boot_patient_95ci": [
+                -0.423,
+                0.416
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.08,
+              "wilson_95ci": [
+                0.0315,
+                0.1884
+              ],
+              "boot_patient_95ci": [
+                0.02,
+                0.16
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.004,
+              "boot_patient_95ci": [
+                -0.423,
+                0.416
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.08,
+              "wilson_95ci": [
+                0.0315,
+                0.1884
+              ],
+              "boot_patient_95ci": [
+                0.02,
+                0.16
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.004,
+              "boot_patient_95ci": [
+                -0.423,
+                0.416
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.08,
+              "wilson_95ci": [
+                0.0315,
+                0.1884
+              ],
+              "boot_patient_95ci": [
+                0.02,
+                0.16
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.422,
+                0.425
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.08,
+              "wilson_95ci": [
+                0.0315,
+                0.1884
+              ],
+              "boot_patient_95ci": [
+                0.02,
+                0.16
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.422,
+                0.425
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.08,
+              "wilson_95ci": [
+                0.0315,
+                0.1884
+              ],
+              "boot_patient_95ci": [
+                0.02,
+                0.16
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.004,
+              "boot_patient_95ci": [
+                -0.423,
+                0.416
+              ]
+            }
+          }
+        },
+        "test": {
+          "ecg_enc_L0": {
+            "n": 50,
+            "n_patients": 49,
+            "match_donor": {
+              "k": 36,
+              "rate": 0.72,
+              "wilson_95ci": [
+                0.5833,
+                0.8253
+              ],
+              "boot_patient_95ci": [
+                0.5918,
+                0.84
+              ]
+            },
+            "flip_to_donor": {
+              "k": 7,
+              "rate": 0.14,
+              "wilson_95ci": [
+                0.0695,
+                0.2619
+              ],
+              "boot_patient_95ci": [
+                0.0408,
+                0.24
+              ]
+            },
+            "margin_shift": {
+              "k": 26,
+              "rate": 0.52,
+              "wilson_95ci": [
+                0.3851,
+                0.652
+              ],
+              "boot_patient_95ci": [
+                0.3725,
+                0.66
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.012,
+              "boot_patient_95ci": [
+                -0.425,
+                0.406
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 50,
+            "n_patients": 49,
+            "match_donor": {
+              "k": 36,
+              "rate": 0.72,
+              "wilson_95ci": [
+                0.5833,
+                0.8253
+              ],
+              "boot_patient_95ci": [
+                0.5918,
+                0.84
+              ]
+            },
+            "flip_to_donor": {
+              "k": 7,
+              "rate": 0.14,
+              "wilson_95ci": [
+                0.0695,
+                0.2619
+              ],
+              "boot_patient_95ci": [
+                0.0408,
+                0.24
+              ]
+            },
+            "margin_shift": {
+              "k": 26,
+              "rate": 0.52,
+              "wilson_95ci": [
+                0.3851,
+                0.652
+              ],
+              "boot_patient_95ci": [
+                0.3725,
+                0.66
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.012,
+              "boot_patient_95ci": [
+                -0.425,
+                0.406
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 50,
+            "n_patients": 49,
+            "match_donor": {
+              "k": 36,
+              "rate": 0.72,
+              "wilson_95ci": [
+                0.5833,
+                0.8253
+              ],
+              "boot_patient_95ci": [
+                0.5918,
+                0.84
+              ]
+            },
+            "flip_to_donor": {
+              "k": 7,
+              "rate": 0.14,
+              "wilson_95ci": [
+                0.0695,
+                0.2619
+              ],
+              "boot_patient_95ci": [
+                0.0408,
+                0.24
+              ]
+            },
+            "margin_shift": {
+              "k": 26,
+              "rate": 0.52,
+              "wilson_95ci": [
+                0.3851,
+                0.652
+              ],
+              "boot_patient_95ci": [
+                0.3725,
+                0.66
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.012,
+              "boot_patient_95ci": [
+                -0.425,
+                0.406
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 50,
+            "n_patients": 49,
+            "match_donor": {
+              "k": 37,
+              "rate": 0.74,
+              "wilson_95ci": [
+                0.6045,
+                0.8413
+              ],
+              "boot_patient_95ci": [
+                0.6122,
+                0.86
+              ]
+            },
+            "flip_to_donor": {
+              "k": 9,
+              "rate": 0.18,
+              "wilson_95ci": [
+                0.0977,
+                0.308
+              ],
+              "boot_patient_95ci": [
+                0.08,
+                0.2857
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.413,
+                0.417
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 50,
+            "n_patients": 49,
+            "match_donor": {
+              "k": 37,
+              "rate": 0.74,
+              "wilson_95ci": [
+                0.6045,
+                0.8413
+              ],
+              "boot_patient_95ci": [
+                0.6122,
+                0.86
+              ]
+            },
+            "flip_to_donor": {
+              "k": 9,
+              "rate": 0.18,
+              "wilson_95ci": [
+                0.0977,
+                0.308
+              ],
+              "boot_patient_95ci": [
+                0.08,
+                0.2857
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.413,
+                0.417
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 50,
+            "n_patients": 49,
+            "match_donor": {
+              "k": 36,
+              "rate": 0.72,
+              "wilson_95ci": [
+                0.5833,
+                0.8253
+              ],
+              "boot_patient_95ci": [
+                0.5918,
+                0.84
+              ]
+            },
+            "flip_to_donor": {
+              "k": 7,
+              "rate": 0.14,
+              "wilson_95ci": [
+                0.0695,
+                0.2619
+              ],
+              "boot_patient_95ci": [
+                0.0408,
+                0.24
+              ]
+            },
+            "margin_shift": {
+              "k": 26,
+              "rate": 0.52,
+              "wilson_95ci": [
+                0.3851,
+                0.652
+              ],
+              "boot_patient_95ci": [
+                0.3725,
+                0.66
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.012,
+              "boot_patient_95ci": [
+                -0.425,
+                0.406
+              ]
+            }
+          }
+        }
+      }
+    },
+    "LAFB": {
+      "G1_opposite": {
+        "val": {
+          "ecg_enc_L0": {
+            "n": 50,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8367,
+                0.9815
+              ]
+            },
+            "flip_to_donor": {
+              "k": 42,
+              "rate": 0.84,
+              "wilson_95ci": [
+                0.7149,
+                0.9166
+              ],
+              "boot_patient_95ci": [
+                0.7255,
+                0.94
+              ]
+            },
+            "margin_shift": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.581,
+              "boot_patient_95ci": [
+                3.983,
+                5.102
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 50,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8367,
+                0.9815
+              ]
+            },
+            "flip_to_donor": {
+              "k": 42,
+              "rate": 0.84,
+              "wilson_95ci": [
+                0.7149,
+                0.9166
+              ],
+              "boot_patient_95ci": [
+                0.7255,
+                0.94
+              ]
+            },
+            "margin_shift": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.581,
+              "boot_patient_95ci": [
+                3.983,
+                5.102
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 50,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8367,
+                0.9815
+              ]
+            },
+            "flip_to_donor": {
+              "k": 42,
+              "rate": 0.84,
+              "wilson_95ci": [
+                0.7149,
+                0.9166
+              ],
+              "boot_patient_95ci": [
+                0.7255,
+                0.94
+              ]
+            },
+            "margin_shift": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.581,
+              "boot_patient_95ci": [
+                3.983,
+                5.102
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 50,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8367,
+                0.9815
+              ]
+            },
+            "flip_to_donor": {
+              "k": 42,
+              "rate": 0.84,
+              "wilson_95ci": [
+                0.7149,
+                0.9166
+              ],
+              "boot_patient_95ci": [
+                0.7255,
+                0.94
+              ]
+            },
+            "margin_shift": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.608,
+              "boot_patient_95ci": [
+                4.014,
+                5.134
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 50,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8367,
+                0.9815
+              ]
+            },
+            "flip_to_donor": {
+              "k": 42,
+              "rate": 0.84,
+              "wilson_95ci": [
+                0.7149,
+                0.9166
+              ],
+              "boot_patient_95ci": [
+                0.7255,
+                0.94
+              ]
+            },
+            "margin_shift": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.608,
+              "boot_patient_95ci": [
+                4.014,
+                5.134
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 50,
+            "n_patients": 45,
+            "match_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8367,
+                0.9815
+              ]
+            },
+            "flip_to_donor": {
+              "k": 42,
+              "rate": 0.84,
+              "wilson_95ci": [
+                0.7149,
+                0.9166
+              ],
+              "boot_patient_95ci": [
+                0.7255,
+                0.94
+              ]
+            },
+            "margin_shift": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.581,
+              "boot_patient_95ci": [
+                3.983,
+                5.102
+              ]
+            }
+          }
+        },
+        "test": {
+          "ecg_enc_L0": {
+            "n": 50,
+            "n_patients": 47,
+            "match_donor": {
+              "k": 47,
+              "rate": 0.94,
+              "wilson_95ci": [
+                0.8378,
+                0.9794
+              ],
+              "boot_patient_95ci": [
+                0.8654,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 44,
+              "rate": 0.88,
+              "wilson_95ci": [
+                0.7619,
+                0.9438
+              ],
+              "boot_patient_95ci": [
+                0.78,
+                0.9615
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.683,
+              "boot_patient_95ci": [
+                4.112,
+                5.193
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 50,
+            "n_patients": 47,
+            "match_donor": {
+              "k": 47,
+              "rate": 0.94,
+              "wilson_95ci": [
+                0.8378,
+                0.9794
+              ],
+              "boot_patient_95ci": [
+                0.8654,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 44,
+              "rate": 0.88,
+              "wilson_95ci": [
+                0.7619,
+                0.9438
+              ],
+              "boot_patient_95ci": [
+                0.78,
+                0.9615
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.683,
+              "boot_patient_95ci": [
+                4.112,
+                5.193
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 50,
+            "n_patients": 47,
+            "match_donor": {
+              "k": 47,
+              "rate": 0.94,
+              "wilson_95ci": [
+                0.8378,
+                0.9794
+              ],
+              "boot_patient_95ci": [
+                0.8654,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 44,
+              "rate": 0.88,
+              "wilson_95ci": [
+                0.7619,
+                0.9438
+              ],
+              "boot_patient_95ci": [
+                0.78,
+                0.9615
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.683,
+              "boot_patient_95ci": [
+                4.112,
+                5.193
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 50,
+            "n_patients": 47,
+            "match_donor": {
+              "k": 47,
+              "rate": 0.94,
+              "wilson_95ci": [
+                0.8378,
+                0.9794
+              ],
+              "boot_patient_95ci": [
+                0.8654,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 44,
+              "rate": 0.88,
+              "wilson_95ci": [
+                0.7619,
+                0.9438
+              ],
+              "boot_patient_95ci": [
+                0.78,
+                0.9615
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.69,
+              "boot_patient_95ci": [
+                4.114,
+                5.216
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 50,
+            "n_patients": 47,
+            "match_donor": {
+              "k": 47,
+              "rate": 0.94,
+              "wilson_95ci": [
+                0.8378,
+                0.9794
+              ],
+              "boot_patient_95ci": [
+                0.8654,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 44,
+              "rate": 0.88,
+              "wilson_95ci": [
+                0.7619,
+                0.9438
+              ],
+              "boot_patient_95ci": [
+                0.78,
+                0.9615
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.69,
+              "boot_patient_95ci": [
+                4.114,
+                5.216
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 50,
+            "n_patients": 47,
+            "match_donor": {
+              "k": 47,
+              "rate": 0.94,
+              "wilson_95ci": [
+                0.8378,
+                0.9794
+              ],
+              "boot_patient_95ci": [
+                0.8654,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 44,
+              "rate": 0.88,
+              "wilson_95ci": [
+                0.7619,
+                0.9438
+              ],
+              "boot_patient_95ci": [
+                0.78,
+                0.9615
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.683,
+              "boot_patient_95ci": [
+                4.112,
+                5.193
+              ]
+            }
+          }
+        }
+      },
+      "G2_samelabel": {
+        "val": {
+          "ecg_enc_L0": {
+            "n": 56,
+            "n_patients": 55,
+            "match_donor": {
+              "k": 52,
+              "rate": 0.9286,
+              "wilson_95ci": [
+                0.8302,
+                0.9719
+              ],
+              "boot_patient_95ci": [
+                0.8571,
+                0.9825
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.0714,
+              "wilson_95ci": [
+                0.0281,
+                0.1698
+              ],
+              "boot_patient_95ci": [
+                0.0175,
+                0.1455
+              ]
+            },
+            "margin_shift": {
+              "k": 29,
+              "rate": 0.5179,
+              "wilson_95ci": [
+                0.3901,
+                0.6433
+              ],
+              "boot_patient_95ci": [
+                0.386,
+                0.6545
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.002,
+              "boot_patient_95ci": [
+                -0.52,
+                0.546
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 56,
+            "n_patients": 55,
+            "match_donor": {
+              "k": 52,
+              "rate": 0.9286,
+              "wilson_95ci": [
+                0.8302,
+                0.9719
+              ],
+              "boot_patient_95ci": [
+                0.8571,
+                0.9825
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.0714,
+              "wilson_95ci": [
+                0.0281,
+                0.1698
+              ],
+              "boot_patient_95ci": [
+                0.0175,
+                0.1455
+              ]
+            },
+            "margin_shift": {
+              "k": 29,
+              "rate": 0.5179,
+              "wilson_95ci": [
+                0.3901,
+                0.6433
+              ],
+              "boot_patient_95ci": [
+                0.386,
+                0.6545
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.002,
+              "boot_patient_95ci": [
+                -0.52,
+                0.546
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 56,
+            "n_patients": 55,
+            "match_donor": {
+              "k": 52,
+              "rate": 0.9286,
+              "wilson_95ci": [
+                0.8302,
+                0.9719
+              ],
+              "boot_patient_95ci": [
+                0.8571,
+                0.9825
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.0714,
+              "wilson_95ci": [
+                0.0281,
+                0.1698
+              ],
+              "boot_patient_95ci": [
+                0.0175,
+                0.1455
+              ]
+            },
+            "margin_shift": {
+              "k": 29,
+              "rate": 0.5179,
+              "wilson_95ci": [
+                0.3901,
+                0.6433
+              ],
+              "boot_patient_95ci": [
+                0.386,
+                0.6545
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.002,
+              "boot_patient_95ci": [
+                -0.52,
+                0.546
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 56,
+            "n_patients": 55,
+            "match_donor": {
+              "k": 52,
+              "rate": 0.9286,
+              "wilson_95ci": [
+                0.8302,
+                0.9719
+              ],
+              "boot_patient_95ci": [
+                0.8571,
+                0.9825
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.0714,
+              "wilson_95ci": [
+                0.0281,
+                0.1698
+              ],
+              "boot_patient_95ci": [
+                0.0175,
+                0.1455
+              ]
+            },
+            "margin_shift": {
+              "k": 28,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3733,
+                0.6267
+              ],
+              "boot_patient_95ci": [
+                0.3729,
+                0.6364
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.527,
+                0.558
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 56,
+            "n_patients": 55,
+            "match_donor": {
+              "k": 52,
+              "rate": 0.9286,
+              "wilson_95ci": [
+                0.8302,
+                0.9719
+              ],
+              "boot_patient_95ci": [
+                0.8571,
+                0.9825
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.0714,
+              "wilson_95ci": [
+                0.0281,
+                0.1698
+              ],
+              "boot_patient_95ci": [
+                0.0175,
+                0.1455
+              ]
+            },
+            "margin_shift": {
+              "k": 28,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3733,
+                0.6267
+              ],
+              "boot_patient_95ci": [
+                0.3729,
+                0.6364
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.527,
+                0.558
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 56,
+            "n_patients": 55,
+            "match_donor": {
+              "k": 52,
+              "rate": 0.9286,
+              "wilson_95ci": [
+                0.8302,
+                0.9719
+              ],
+              "boot_patient_95ci": [
+                0.8571,
+                0.9825
+              ]
+            },
+            "flip_to_donor": {
+              "k": 4,
+              "rate": 0.0714,
+              "wilson_95ci": [
+                0.0281,
+                0.1698
+              ],
+              "boot_patient_95ci": [
+                0.0175,
+                0.1455
+              ]
+            },
+            "margin_shift": {
+              "k": 29,
+              "rate": 0.5179,
+              "wilson_95ci": [
+                0.3901,
+                0.6433
+              ],
+              "boot_patient_95ci": [
+                0.386,
+                0.6545
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.002,
+              "boot_patient_95ci": [
+                -0.52,
+                0.546
+              ]
+            }
+          }
+        },
+        "test": {
+          "ecg_enc_L0": {
+            "n": 44,
+            "n_patients": 44,
+            "match_donor": {
+              "k": 43,
+              "rate": 0.9773,
+              "wilson_95ci": [
+                0.8819,
+                0.996
+              ],
+              "boot_patient_95ci": [
+                0.9318,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.0227,
+              "wilson_95ci": [
+                0.004,
+                0.1181
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.0682
+              ]
+            },
+            "margin_shift": {
+              "k": 21,
+              "rate": 0.4773,
+              "wilson_95ci": [
+                0.3375,
+                0.6206
+              ],
+              "boot_patient_95ci": [
+                0.3409,
+                0.6136
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.004,
+              "boot_patient_95ci": [
+                -0.418,
+                0.437
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 44,
+            "n_patients": 44,
+            "match_donor": {
+              "k": 43,
+              "rate": 0.9773,
+              "wilson_95ci": [
+                0.8819,
+                0.996
+              ],
+              "boot_patient_95ci": [
+                0.9318,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.0227,
+              "wilson_95ci": [
+                0.004,
+                0.1181
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.0682
+              ]
+            },
+            "margin_shift": {
+              "k": 21,
+              "rate": 0.4773,
+              "wilson_95ci": [
+                0.3375,
+                0.6206
+              ],
+              "boot_patient_95ci": [
+                0.3409,
+                0.6136
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.004,
+              "boot_patient_95ci": [
+                -0.418,
+                0.437
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 44,
+            "n_patients": 44,
+            "match_donor": {
+              "k": 43,
+              "rate": 0.9773,
+              "wilson_95ci": [
+                0.8819,
+                0.996
+              ],
+              "boot_patient_95ci": [
+                0.9318,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.0227,
+              "wilson_95ci": [
+                0.004,
+                0.1181
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.0682
+              ]
+            },
+            "margin_shift": {
+              "k": 21,
+              "rate": 0.4773,
+              "wilson_95ci": [
+                0.3375,
+                0.6206
+              ],
+              "boot_patient_95ci": [
+                0.3409,
+                0.6136
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.004,
+              "boot_patient_95ci": [
+                -0.418,
+                0.437
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 44,
+            "n_patients": 44,
+            "match_donor": {
+              "k": 43,
+              "rate": 0.9773,
+              "wilson_95ci": [
+                0.8819,
+                0.996
+              ],
+              "boot_patient_95ci": [
+                0.9318,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.0227,
+              "wilson_95ci": [
+                0.004,
+                0.1181
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.0682
+              ]
+            },
+            "margin_shift": {
+              "k": 22,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3583,
+                0.6417
+              ],
+              "boot_patient_95ci": [
+                0.3636,
+                0.6364
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.436,
+                0.441
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 44,
+            "n_patients": 44,
+            "match_donor": {
+              "k": 43,
+              "rate": 0.9773,
+              "wilson_95ci": [
+                0.8819,
+                0.996
+              ],
+              "boot_patient_95ci": [
+                0.9318,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.0227,
+              "wilson_95ci": [
+                0.004,
+                0.1181
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.0682
+              ]
+            },
+            "margin_shift": {
+              "k": 22,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3583,
+                0.6417
+              ],
+              "boot_patient_95ci": [
+                0.3636,
+                0.6364
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.436,
+                0.441
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 44,
+            "n_patients": 44,
+            "match_donor": {
+              "k": 43,
+              "rate": 0.9773,
+              "wilson_95ci": [
+                0.8819,
+                0.996
+              ],
+              "boot_patient_95ci": [
+                0.9318,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.0227,
+              "wilson_95ci": [
+                0.004,
+                0.1181
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.0682
+              ]
+            },
+            "margin_shift": {
+              "k": 21,
+              "rate": 0.4773,
+              "wilson_95ci": [
+                0.3375,
+                0.6206
+              ],
+              "boot_patient_95ci": [
+                0.3409,
+                0.6136
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.004,
+              "boot_patient_95ci": [
+                -0.418,
+                0.437
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ASMI": {
+      "G1_opposite": {
+        "val": {
+          "ecg_enc_L0": {
+            "n": 50,
+            "n_patients": 46,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8333,
+                0.9808
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 5.048,
+              "boot_patient_95ci": [
+                4.628,
+                5.44
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 50,
+            "n_patients": 46,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8333,
+                0.9808
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 5.048,
+              "boot_patient_95ci": [
+                4.628,
+                5.44
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 50,
+            "n_patients": 46,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8333,
+                0.9808
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 5.048,
+              "boot_patient_95ci": [
+                4.628,
+                5.44
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 50,
+            "n_patients": 46,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8333,
+                0.9808
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 5.084,
+              "boot_patient_95ci": [
+                4.659,
+                5.48
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 50,
+            "n_patients": 46,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8333,
+                0.9808
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 5.084,
+              "boot_patient_95ci": [
+                4.659,
+                5.48
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 50,
+            "n_patients": 46,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.8958,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.8333,
+                0.9808
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 5.048,
+              "boot_patient_95ci": [
+                4.628,
+                5.44
+              ]
+            }
+          }
+        },
+        "test": {
+          "ecg_enc_L0": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.697,
+              "boot_patient_95ci": [
+                4.211,
+                5.163
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.697,
+              "boot_patient_95ci": [
+                4.211,
+                5.163
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.697,
+              "boot_patient_95ci": [
+                4.211,
+                5.163
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.743,
+              "boot_patient_95ci": [
+                4.247,
+                5.217
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.743,
+              "boot_patient_95ci": [
+                4.247,
+                5.217
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 46,
+              "rate": 0.92,
+              "wilson_95ci": [
+                0.8116,
+                0.9685
+              ],
+              "boot_patient_95ci": [
+                0.84,
+                0.98
+              ]
+            },
+            "margin_shift": {
+              "k": 50,
+              "rate": 1.0,
+              "wilson_95ci": [
+                0.9286,
+                1.0
+              ],
+              "boot_patient_95ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 4.697,
+              "boot_patient_95ci": [
+                4.211,
+                5.163
+              ]
+            }
+          }
+        }
+      },
+      "G2_samelabel": {
+        "val": {
+          "ecg_enc_L0": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 49,
+              "rate": 0.98,
+              "wilson_95ci": [
+                0.895,
+                0.9965
+              ],
+              "boot_patient_95ci": [
+                0.94,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.02,
+              "wilson_95ci": [
+                0.0035,
+                0.105
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.06
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.006,
+              "boot_patient_95ci": [
+                -0.439,
+                0.424
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 49,
+              "rate": 0.98,
+              "wilson_95ci": [
+                0.895,
+                0.9965
+              ],
+              "boot_patient_95ci": [
+                0.94,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.02,
+              "wilson_95ci": [
+                0.0035,
+                0.105
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.06
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.006,
+              "boot_patient_95ci": [
+                -0.439,
+                0.424
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 49,
+              "rate": 0.98,
+              "wilson_95ci": [
+                0.895,
+                0.9965
+              ],
+              "boot_patient_95ci": [
+                0.94,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.02,
+              "wilson_95ci": [
+                0.0035,
+                0.105
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.06
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.006,
+              "boot_patient_95ci": [
+                -0.439,
+                0.424
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 49,
+              "rate": 0.98,
+              "wilson_95ci": [
+                0.895,
+                0.9965
+              ],
+              "boot_patient_95ci": [
+                0.94,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.02,
+              "wilson_95ci": [
+                0.0035,
+                0.105
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.06
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.447,
+                0.445
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 49,
+              "rate": 0.98,
+              "wilson_95ci": [
+                0.895,
+                0.9965
+              ],
+              "boot_patient_95ci": [
+                0.94,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.02,
+              "wilson_95ci": [
+                0.0035,
+                0.105
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.06
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.447,
+                0.445
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 49,
+              "rate": 0.98,
+              "wilson_95ci": [
+                0.895,
+                0.9965
+              ],
+              "boot_patient_95ci": [
+                0.94,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 1,
+              "rate": 0.02,
+              "wilson_95ci": [
+                0.0035,
+                0.105
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.06
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.006,
+              "boot_patient_95ci": [
+                -0.439,
+                0.424
+              ]
+            }
+          }
+        },
+        "test": {
+          "ecg_enc_L0": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 2,
+              "rate": 0.04,
+              "wilson_95ci": [
+                0.011,
+                0.1346
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.1
+              ]
+            },
+            "margin_shift": {
+              "k": 23,
+              "rate": 0.46,
+              "wilson_95ci": [
+                0.3297,
+                0.596
+              ],
+              "boot_patient_95ci": [
+                0.32,
+                0.6
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.006,
+              "boot_patient_95ci": [
+                -0.466,
+                0.462
+              ]
+            }
+          },
+          "ecg_enc_L11": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 2,
+              "rate": 0.04,
+              "wilson_95ci": [
+                0.011,
+                0.1346
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.1
+              ]
+            },
+            "margin_shift": {
+              "k": 23,
+              "rate": 0.46,
+              "wilson_95ci": [
+                0.3297,
+                0.596
+              ],
+              "boot_patient_95ci": [
+                0.32,
+                0.6
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.006,
+              "boot_patient_95ci": [
+                -0.466,
+                0.462
+              ]
+            }
+          },
+          "ecg_proj": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 2,
+              "rate": 0.04,
+              "wilson_95ci": [
+                0.011,
+                0.1346
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.1
+              ]
+            },
+            "margin_shift": {
+              "k": 23,
+              "rate": 0.46,
+              "wilson_95ci": [
+                0.3297,
+                0.596
+              ],
+              "boot_patient_95ci": [
+                0.32,
+                0.6
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.006,
+              "boot_patient_95ci": [
+                -0.466,
+                0.462
+              ]
+            }
+          },
+          "llm_L0": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 2,
+              "rate": 0.04,
+              "wilson_95ci": [
+                0.011,
+                0.1346
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.1
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.47,
+                0.476
+              ]
+            }
+          },
+          "llm_L15": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 2,
+              "rate": 0.04,
+              "wilson_95ci": [
+                0.011,
+                0.1346
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.1
+              ]
+            },
+            "margin_shift": {
+              "k": 25,
+              "rate": 0.5,
+              "wilson_95ci": [
+                0.3664,
+                0.6336
+              ],
+              "boot_patient_95ci": [
+                0.36,
+                0.64
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": 0.0,
+              "boot_patient_95ci": [
+                -0.47,
+                0.476
+              ]
+            }
+          },
+          "_aggregate_dedup": {
+            "n": 50,
+            "n_patients": 50,
+            "match_donor": {
+              "k": 48,
+              "rate": 0.96,
+              "wilson_95ci": [
+                0.8654,
+                0.989
+              ],
+              "boot_patient_95ci": [
+                0.9,
+                1.0
+              ]
+            },
+            "flip_to_donor": {
+              "k": 2,
+              "rate": 0.04,
+              "wilson_95ci": [
+                0.011,
+                0.1346
+              ],
+              "boot_patient_95ci": [
+                0.0,
+                0.1
+              ]
+            },
+            "margin_shift": {
+              "k": 23,
+              "rate": 0.46,
+              "wilson_95ci": [
+                0.3297,
+                0.596
+              ],
+              "boot_patient_95ci": [
+                0.32,
+                0.6
+              ]
+            },
+            "delta_margin_mean": {
+              "mean": -0.006,
+              "boot_patient_95ci": [
+                -0.466,
+                0.462
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "null_comparison": {
+    "NDT": {
+      "G1_flip_to_donor": {
+        "k": 17,
+        "rate": 0.3696,
+        "wilson_95ci": [
+          0.2452,
+          0.514
+        ],
+        "boot_patient_95ci": [
+          0.2222,
+          0.5208
+        ]
+      },
+      "G2_flip_to_donor": {
+        "k": 7,
+        "rate": 0.14,
+        "wilson_95ci": [
+          0.0695,
+          0.2619
+        ],
+        "boot_patient_95ci": [
+          0.0408,
+          0.24
+        ]
+      },
+      "delta_G1_minus_G2": 0.2296,
+      "note": "G2 (same label) provides the null: how often does random patching flip the prediction toward the donor when both have the same label? If G1 is not substantially above G2, the causal effect is weak."
+    },
+    "LAFB": {
+      "G1_flip_to_donor": {
+        "k": 44,
+        "rate": 0.88,
+        "wilson_95ci": [
+          0.7619,
+          0.9438
+        ],
+        "boot_patient_95ci": [
+          0.78,
+          0.9615
+        ]
+      },
+      "G2_flip_to_donor": {
+        "k": 1,
+        "rate": 0.0227,
+        "wilson_95ci": [
+          0.004,
+          0.1181
+        ],
+        "boot_patient_95ci": [
+          0.0,
+          0.0682
+        ]
+      },
+      "delta_G1_minus_G2": 0.8573,
+      "note": "G2 (same label) provides the null: how often does random patching flip the prediction toward the donor when both have the same label? If G1 is not substantially above G2, the causal effect is weak."
+    },
+    "ASMI": {
+      "G1_flip_to_donor": {
+        "k": 46,
+        "rate": 0.92,
+        "wilson_95ci": [
+          0.8116,
+          0.9685
+        ],
+        "boot_patient_95ci": [
+          0.84,
+          0.98
+        ]
+      },
+      "G2_flip_to_donor": {
+        "k": 2,
+        "rate": 0.04,
+        "wilson_95ci": [
+          0.011,
+          0.1346
+        ],
+        "boot_patient_95ci": [
+          0.0,
+          0.1
+        ]
+      },
+      "delta_G1_minus_G2": 0.88,
+      "note": "G2 (same label) provides the null: how often does random patching flip the prediction toward the donor when both have the same label? If G1 is not substantially above G2, the causal effect is weak."
+    }
+  }
+}

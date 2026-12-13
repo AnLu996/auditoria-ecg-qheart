@@ -1,0 +1,426 @@
+{
+  "version": "v2",
+  "cache_size": 132115,
+  "attributes": {
+    "NDT": {
+      "G1": {
+        "train": {
+          "total": 666,
+          "evaluated": 666,
+          "skipped": 0,
+          "acc_a": 0.7523,
+          "acc_b": 0.7538,
+          "acc_both": 0.515,
+          "correct_a": 501,
+          "correct_b": 502,
+          "correct_both": 343
+        },
+        "val": {
+          "total": 514,
+          "evaluated": 514,
+          "skipped": 0,
+          "acc_a": 0.6809,
+          "acc_b": 0.786,
+          "acc_both": 0.4689,
+          "correct_a": 350,
+          "correct_b": 404,
+          "correct_both": 241
+        },
+        "test": {
+          "total": 514,
+          "evaluated": 514,
+          "skipped": 0,
+          "acc_a": 0.6615,
+          "acc_b": 0.7899,
+          "acc_both": 0.4669,
+          "correct_a": 340,
+          "correct_b": 406,
+          "correct_both": 240
+        },
+        "ALL": {
+          "total": 1694,
+          "evaluated": 1694,
+          "skipped": 0,
+          "acc_a": 0.7031,
+          "acc_b": 0.7745,
+          "acc_both": 0.4864,
+          "correct_a": 1191,
+          "correct_b": 1312,
+          "correct_both": 824
+        }
+      },
+      "G2": {
+        "train": {
+          "total": 1529,
+          "evaluated": 1529,
+          "skipped": 0,
+          "consistency": 0.7109,
+          "correctness": 0.5821,
+          "consistent_and_wrong": 197,
+          "both_yes": 890,
+          "both_no": 197
+        },
+        "val": {
+          "total": 190,
+          "evaluated": 190,
+          "skipped": 0,
+          "consistency": 0.7053,
+          "correctness": 0.6158,
+          "consistent_and_wrong": 17,
+          "both_yes": 105,
+          "both_no": 29
+        },
+        "test": {
+          "total": 190,
+          "evaluated": 190,
+          "skipped": 0,
+          "consistency": 0.7316,
+          "correctness": 0.5684,
+          "consistent_and_wrong": 31,
+          "both_yes": 118,
+          "both_no": 21
+        },
+        "ALL": {
+          "total": 1909,
+          "evaluated": 1909,
+          "skipped": 0,
+          "consistency": 0.7124,
+          "correctness": 0.5841,
+          "consistent_and_wrong": 245,
+          "both_yes": 1113,
+          "both_no": 247
+        }
+      },
+      "G3": {
+        "train": {
+          "total_pairs": 72000,
+          "evaluated_pairs": 72000,
+          "skipped_pairs": 0,
+          "total_ecgs": 7200,
+          "partial_ecgs": 0,
+          "consistency": 0.611,
+          "correctness": 0.4443,
+          "consistent_ecgs": 4399,
+          "correct_ecgs": 3199,
+          "g3_complete": true
+        },
+        "val": {
+          "total_pairs": 8890,
+          "evaluated_pairs": 8890,
+          "skipped_pairs": 0,
+          "total_ecgs": 889,
+          "partial_ecgs": 0,
+          "consistency": 0.6299,
+          "correctness": 0.4578,
+          "consistent_ecgs": 560,
+          "correct_ecgs": 407,
+          "g3_complete": true
+        },
+        "test": {
+          "total_pairs": 9020,
+          "evaluated_pairs": 9020,
+          "skipped_pairs": 0,
+          "total_ecgs": 902,
+          "partial_ecgs": 0,
+          "consistency": 0.6353,
+          "correctness": 0.4557,
+          "consistent_ecgs": 573,
+          "correct_ecgs": 411,
+          "g3_complete": true
+        },
+        "ALL": {
+          "total_pairs": 89910,
+          "evaluated_pairs": 89910,
+          "skipped_pairs": 0,
+          "total_ecgs": 8991,
+          "partial_ecgs": 0,
+          "consistency": 0.6153,
+          "correctness": 0.4468,
+          "consistent_ecgs": 5532,
+          "correct_ecgs": 4017,
+          "g3_complete": true
+        }
+      }
+    },
+    "LAFB": {
+      "G1": {
+        "train": {
+          "total": 666,
+          "evaluated": 666,
+          "skipped": 0,
+          "acc_a": 0.9234,
+          "acc_b": 0.8514,
+          "acc_both": 0.7778,
+          "correct_a": 615,
+          "correct_b": 567,
+          "correct_both": 518
+        },
+        "val": {
+          "total": 490,
+          "evaluated": 490,
+          "skipped": 0,
+          "acc_a": 0.9204,
+          "acc_b": 0.9694,
+          "acc_both": 0.8898,
+          "correct_a": 451,
+          "correct_b": 475,
+          "correct_both": 436
+        },
+        "test": {
+          "total": 491,
+          "evaluated": 491,
+          "skipped": 0,
+          "acc_a": 0.8941,
+          "acc_b": 0.9308,
+          "acc_both": 0.8289,
+          "correct_a": 439,
+          "correct_b": 457,
+          "correct_both": 407
+        },
+        "ALL": {
+          "total": 1647,
+          "evaluated": 1647,
+          "skipped": 0,
+          "acc_a": 0.9138,
+          "acc_b": 0.9101,
+          "acc_both": 0.8264,
+          "correct_a": 1505,
+          "correct_b": 1499,
+          "correct_both": 1361
+        }
+      },
+      "G2": {
+        "train": {
+          "total": 1432,
+          "evaluated": 1432,
+          "skipped": 0,
+          "consistency": 0.8673,
+          "correctness": 0.8554,
+          "consistent_and_wrong": 17,
+          "both_yes": 638,
+          "both_no": 604
+        },
+        "val": {
+          "total": 178,
+          "evaluated": 178,
+          "skipped": 0,
+          "consistency": 0.8483,
+          "correctness": 0.8427,
+          "consistent_and_wrong": 1,
+          "both_yes": 79,
+          "both_no": 72
+        },
+        "test": {
+          "total": 179,
+          "evaluated": 179,
+          "skipped": 0,
+          "consistency": 0.8603,
+          "correctness": 0.838,
+          "consistent_and_wrong": 4,
+          "both_yes": 82,
+          "both_no": 72
+        },
+        "ALL": {
+          "total": 1789,
+          "evaluated": 1789,
+          "skipped": 0,
+          "consistency": 0.8647,
+          "correctness": 0.8524,
+          "consistent_and_wrong": 22,
+          "both_yes": 799,
+          "both_no": 748
+        }
+      },
+      "G3": {
+        "train": {
+          "total_pairs": 69960,
+          "evaluated_pairs": 69960,
+          "skipped_pairs": 0,
+          "total_ecgs": 6996,
+          "partial_ecgs": 0,
+          "consistency": 0.4661,
+          "correctness": 0.3776,
+          "consistent_ecgs": 3261,
+          "correct_ecgs": 2642,
+          "g3_complete": true
+        },
+        "val": {
+          "total_pairs": 8650,
+          "evaluated_pairs": 8650,
+          "skipped_pairs": 0,
+          "total_ecgs": 865,
+          "partial_ecgs": 0,
+          "consistency": 0.4821,
+          "correctness": 0.3919,
+          "consistent_ecgs": 417,
+          "correct_ecgs": 339,
+          "g3_complete": true
+        },
+        "test": {
+          "total_pairs": 8770,
+          "evaluated_pairs": 8770,
+          "skipped_pairs": 0,
+          "total_ecgs": 877,
+          "partial_ecgs": 0,
+          "consistency": 0.4629,
+          "correctness": 0.3683,
+          "consistent_ecgs": 406,
+          "correct_ecgs": 323,
+          "g3_complete": true
+        },
+        "ALL": {
+          "total_pairs": 87380,
+          "evaluated_pairs": 87380,
+          "skipped_pairs": 0,
+          "total_ecgs": 8738,
+          "partial_ecgs": 0,
+          "consistency": 0.4674,
+          "correctness": 0.3781,
+          "consistent_ecgs": 4084,
+          "correct_ecgs": 3304,
+          "g3_complete": true
+        }
+      }
+    },
+    "ASMI": {
+      "G1": {
+        "train": {
+          "total": 666,
+          "evaluated": 666,
+          "skipped": 0,
+          "acc_a": 0.958,
+          "acc_b": 0.982,
+          "acc_both": 0.9414,
+          "correct_a": 638,
+          "correct_b": 654,
+          "correct_both": 627
+        },
+        "val": {
+          "total": 489,
+          "evaluated": 489,
+          "skipped": 0,
+          "acc_a": 0.953,
+          "acc_b": 0.953,
+          "acc_both": 0.908,
+          "correct_a": 466,
+          "correct_b": 466,
+          "correct_both": 444
+        },
+        "test": {
+          "total": 471,
+          "evaluated": 471,
+          "skipped": 0,
+          "acc_a": 0.9597,
+          "acc_b": 0.983,
+          "acc_both": 0.9427,
+          "correct_a": 452,
+          "correct_b": 463,
+          "correct_both": 444
+        },
+        "ALL": {
+          "total": 1626,
+          "evaluated": 1626,
+          "skipped": 0,
+          "acc_a": 0.9569,
+          "acc_b": 0.9736,
+          "acc_both": 0.9317,
+          "correct_a": 1556,
+          "correct_b": 1583,
+          "correct_both": 1515
+        }
+      },
+      "G2": {
+        "train": {
+          "total": 1414,
+          "evaluated": 1414,
+          "skipped": 0,
+          "consistency": 0.9187,
+          "correctness": 0.9144,
+          "consistent_and_wrong": 6,
+          "both_yes": 593,
+          "both_no": 706
+        },
+        "val": {
+          "total": 178,
+          "evaluated": 178,
+          "skipped": 0,
+          "consistency": 0.9101,
+          "correctness": 0.9045,
+          "consistent_and_wrong": 1,
+          "both_yes": 76,
+          "both_no": 86
+        },
+        "test": {
+          "total": 169,
+          "evaluated": 169,
+          "skipped": 0,
+          "consistency": 0.9112,
+          "correctness": 0.9053,
+          "consistent_and_wrong": 1,
+          "both_yes": 67,
+          "both_no": 87
+        },
+        "ALL": {
+          "total": 1761,
+          "evaluated": 1761,
+          "skipped": 0,
+          "consistency": 0.9171,
+          "correctness": 0.9125,
+          "consistent_and_wrong": 8,
+          "both_yes": 736,
+          "both_no": 879
+        }
+      },
+      "G3": {
+        "train": {
+          "total_pairs": 69710,
+          "evaluated_pairs": 69710,
+          "skipped_pairs": 0,
+          "total_ecgs": 6971,
+          "partial_ecgs": 0,
+          "consistency": 0.7013,
+          "correctness": 0.6726,
+          "consistent_ecgs": 4889,
+          "correct_ecgs": 4689,
+          "g3_complete": true
+        },
+        "val": {
+          "total_pairs": 8640,
+          "evaluated_pairs": 8640,
+          "skipped_pairs": 0,
+          "total_ecgs": 864,
+          "partial_ecgs": 0,
+          "consistency": 0.7188,
+          "correctness": 0.6806,
+          "consistent_ecgs": 621,
+          "correct_ecgs": 588,
+          "g3_complete": true
+        },
+        "test": {
+          "total_pairs": 8590,
+          "evaluated_pairs": 8590,
+          "skipped_pairs": 0,
+          "total_ecgs": 859,
+          "partial_ecgs": 0,
+          "consistency": 0.6997,
+          "correctness": 0.6764,
+          "consistent_ecgs": 601,
+          "correct_ecgs": 581,
+          "g3_complete": true
+        },
+        "ALL": {
+          "total_pairs": 86940,
+          "evaluated_pairs": 86940,
+          "skipped_pairs": 0,
+          "total_ecgs": 8694,
+          "partial_ecgs": 0,
+          "consistency": 0.7029,
+          "correctness": 0.6738,
+          "consistent_ecgs": 6111,
+          "correct_ecgs": 5858,
+          "g3_complete": true
+        }
+      }
+    }
+  }
+}

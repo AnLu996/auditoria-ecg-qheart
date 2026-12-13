@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-11-06T08:40:52.905832",
+  "device": "cuda",
+  "model_load_time_s": 122.33,
+  "model_load_ok": true,
+  "vram_after_load_gb": 5.302,
+  "inferences": [
+    {
+      "forward_ok": true,
+      "yes_logit": 14.3105,
+      "no_logit": 15.5777,
+      "predicted_from_logits": "no",
+      "output_logits_shape": [
+        1,
+        25,
+        128256
+      ],
+      "generated_text": "",
+      "predicted_from_gen": "",
+      "generate_ok": true,
+      "inference_time_s": 5.588,
+      "ecg_source": "00001_hr",
+      "question": "Does this ECG show atrial fibrillation? Answer:",
+      "ecg_real": true
+    },
+    {
+      "forward_ok": true,
+      "yes_logit": 17.763,
+      "no_logit": 14.4095,
+      "predicted_from_logits": "yes",
+      "output_logits_shape": [
+        1,
+        25,
+        128256
+      ],
+      "generated_text": "",
+      "predicted_from_gen": "",
+      "generate_ok": true,
+      "inference_time_s": 0.739,
+      "ecg_source": "00001_hr",
+      "question": "Is the heart rate normal in this ECG? Answer:",
+      "ecg_real": true
+    },
+    {
+      "forward_ok": true,
+      "yes_logit": 16.7542,
+      "no_logit": 15.1753,
+      "predicted_from_logits": "yes",
+      "output_logits_shape": [
+        1,
+        25,
+        128256
+      ],
+      "generated_text": "",
+      "predicted_from_gen": "",
+      "generate_ok": true,
+      "inference_time_s": 0.746,
+      "ecg_source": "00002_hr",
+      "question": "Does this ECG show atrial fibrillation? Answer:",
+      "ecg_real": true
+    },
+    {
+      "forward_ok": true,
+      "yes_logit": 18.8005,
+      "no_logit": 15.7536,
+      "predicted_from_logits": "yes",
+      "output_logits_shape": [
+        1,
+        25,
+        128256
+      ],
+      "generated_text": "",
+      "predicted_from_gen": "",
+      "generate_ok": true,
+      "inference_time_s": 0.732,
+      "ecg_source": "00002_hr",
+      "question": "Is the heart rate normal in this ECG? Answer:",
+      "ecg_real": true
+    }
+  ],
+  "vram_peak_gb": 5.327
+}

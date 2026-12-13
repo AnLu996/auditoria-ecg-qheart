@@ -1,0 +1,492 @@
+[
+  {
+    "attr": "NDT",
+    "name": "non-diagnostic T-wave changes",
+    "n_pos": 1820,
+    "n_neg": 7171,
+    "viable": true
+  },
+  {
+    "attr": "LAFB",
+    "name": "left anterior fascicular block",
+    "n_pos": 1580,
+    "n_neg": 7158,
+    "viable": true
+  },
+  {
+    "attr": "ASMI",
+    "name": "anteroseptal myocardial infarction",
+    "n_pos": 1522,
+    "n_neg": 7172,
+    "viable": true
+  },
+  {
+    "attr": "ISC_",
+    "name": "non-specific ischemic changes",
+    "n_pos": 1119,
+    "n_neg": 7172,
+    "viable": true
+  },
+  {
+    "attr": "LVH",
+    "name": "left ventricular hypertrophy",
+    "n_pos": 1085,
+    "n_neg": 7171,
+    "viable": true
+  },
+  {
+    "attr": "IRBBB",
+    "name": "incomplete right bundle branch block",
+    "n_pos": 1074,
+    "n_neg": 7094,
+    "viable": true
+  },
+  {
+    "attr": "PVC",
+    "name": "premature ventricular complex",
+    "n_pos": 1027,
+    "n_neg": 7169,
+    "viable": true
+  },
+  {
+    "attr": "IMI",
+    "name": "inferior myocardial infarction",
+    "n_pos": 1022,
+    "n_neg": 7172,
+    "viable": true
+  },
+  {
+    "attr": "1AVB",
+    "name": "first degree atrioventricular block",
+    "n_pos": 779,
+    "n_neg": 7164,
+    "viable": true
+  },
+  {
+    "attr": "IVCD",
+    "name": "intraventricular conduction delay",
+    "n_pos": 776,
+    "n_neg": 7131,
+    "viable": true
+  },
+  {
+    "attr": "CRBBB",
+    "name": "complete right bundle branch block",
+    "n_pos": 536,
+    "n_neg": 7172,
+    "viable": true
+  },
+  {
+    "attr": "CLBBB",
+    "name": "complete left bundle branch block",
+    "n_pos": 535,
+    "n_neg": 7172,
+    "viable": true
+  },
+  {
+    "attr": "NST_",
+    "name": "non-specific ST changes",
+    "n_pos": 531,
+    "n_neg": 7172,
+    "viable": true
+  },
+  {
+    "attr": "ISCAL",
+    "name": "ischemia in anterolateral leads",
+    "n_pos": 523,
+    "n_neg": 7172,
+    "viable": true
+  },
+  {
+    "attr": "ILMI",
+    "name": "inferolateral myocardial infarction",
+    "n_pos": 331,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "LAO/LAE",
+    "name": "left atrial overload",
+    "n_pos": 313,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "PACE",
+    "name": "pacemaker rhythm",
+    "n_pos": 287,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "ALMI",
+    "name": "anterolateral myocardial infarction",
+    "n_pos": 200,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "INJAS",
+    "name": "acute injury in anteroseptal leads",
+    "n_pos": 196,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "LPFB",
+    "name": "left posterior fascicular block",
+    "n_pos": 174,
+    "n_neg": 7166,
+    "viable": false
+  },
+  {
+    "attr": "ISCIN",
+    "name": "ischemia in inferior leads",
+    "n_pos": 160,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "ISCAS",
+    "name": "ischemia in anteroseptal leads",
+    "n_pos": 150,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "INJAL",
+    "name": "acute injury in anterolateral leads",
+    "n_pos": 133,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "ISCIL",
+    "name": "ischemia in inferolateral leads",
+    "n_pos": 123,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "ISCLA",
+    "name": "ischemia in lateral leads",
+    "n_pos": 118,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "AMI",
+    "name": "anterior myocardial infarction",
+    "n_pos": 116,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "DIG",
+    "name": "digitalis effect",
+    "n_pos": 115,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "LNGQT",
+    "name": "long QT interval",
+    "n_pos": 110,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "RAO/RAE",
+    "name": "right atrial overload",
+    "n_pos": 82,
+    "n_neg": 7171,
+    "viable": false
+  },
+  {
+    "attr": "ILBBB",
+    "name": "incomplete left bundle branch block",
+    "n_pos": 74,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "WPW",
+    "name": "Wolff-Parkinson-White syndrome",
+    "n_pos": 70,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "LMI",
+    "name": "lateral myocardial infarction",
+    "n_pos": 57,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "AFLT",
+    "name": "atrial flutter",
+    "n_pos": 56,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "RVH",
+    "name": "right ventricular hypertrophy",
+    "n_pos": 55,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "AFIB",
+    "name": "atrial fibrillation",
+    "n_pos": 48,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "ISCAN",
+    "name": "ischemia in anterior leads",
+    "n_pos": 39,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "PAC",
+    "name": "premature atrial complex",
+    "n_pos": 37,
+    "n_neg": 7166,
+    "viable": false
+  },
+  {
+    "attr": "IPLMI",
+    "name": "inferoposterolateral myocardial infarction",
+    "n_pos": 31,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "IPMI",
+    "name": "inferoposterior myocardial infarction",
+    "n_pos": 28,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "BIGU",
+    "name": "bigeminy",
+    "n_pos": 24,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "PSVT",
+    "name": "paroxysmal supraventricular tachycardia",
+    "n_pos": 24,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "INJIN",
+    "name": "acute injury in inferior leads",
+    "n_pos": 17,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "SEHYP",
+    "name": "septal hypertrophy",
+    "n_pos": 17,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "3AVB",
+    "name": "third degree atrioventricular block",
+    "n_pos": 15,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "INJIL",
+    "name": "acute injury in inferolateral leads",
+    "n_pos": 15,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "2AVB",
+    "name": "second degree atrioventricular block",
+    "n_pos": 14,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "INJLA",
+    "name": "acute injury in lateral leads",
+    "n_pos": 14,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "ANEUR",
+    "name": "ST-T changes suggesting ventricular aneurysm",
+    "n_pos": 13,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "EL",
+    "name": "electrolyte disturbance",
+    "n_pos": 12,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "PMI",
+    "name": "posterior myocardial infarction",
+    "n_pos": 4,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "STACH",
+    "name": "sinus tachycardia",
+    "n_pos": 1,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "ABQRS",
+    "name": "abnormal QRS complex",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "HVOLT",
+    "name": "high QRS voltage",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "INVT",
+    "name": "T-wave inversion",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "LOWT",
+    "name": "low T-wave amplitude",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "LPR",
+    "name": "long PR interval",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "LVOLT",
+    "name": "low QRS voltage",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "NT_",
+    "name": "T-wave inversion",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "PRC(S)",
+    "name": "ventricular pre-excitation",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "QWAVE",
+    "name": "pathologic Q waves",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "SARRH",
+    "name": "sinus arrhythmia",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "SBRAD",
+    "name": "sinus bradycardia",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "SR",
+    "name": "sinus rhythm",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "STD_",
+    "name": "ST depression",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "STE_",
+    "name": "ST elevation",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "SVARR",
+    "name": "supraventricular arrhythmia",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "SVTAC",
+    "name": "supraventricular tachycardia",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "TAB_",
+    "name": "T-wave abnormality",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "TRIGU",
+    "name": "trigeminy",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  },
+  {
+    "attr": "VCLVH",
+    "name": "voltage criteria for left ventricular hypertrophy",
+    "n_pos": 0,
+    "n_neg": 7172,
+    "viable": false
+  }
+]

@@ -1,0 +1,41 @@
+# Python y entornos locales
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Datos y pesos descargados de terceros
+/paso1_viabilidad/data/
+/paso2_datos/data/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Artefactos voluminosos o regenerables
+/paso2_datos/resultados/pairs/
+/paso2_datos/resultados/pairs_v2/pairs_*.json
+!/paso2_datos/resultados/pairs_v2/pairs_summary.json
+/paso2_datos/resultados/pairs_v2/ecg_ids_needed.json
+/paso3_inferencia/resultados/logits_cache.json
+/paso4_probes/resultados/activations.npz
+**/*_ckpt.json
+**/patch_progress.json
+
+# Logs de ejecución
+*.log
+*.log.err
+*_err.log

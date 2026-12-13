@@ -1,0 +1,28 @@
+# Instalar DESPUÉS de PyTorch con CUDA.
+# Uso: pip install -r requirements_pip.txt
+#
+# PyTorch se instala por separado:
+#   pip install torch==2.4.0+cu121 torchvision==0.19.0+cu121 torchaudio==2.4.0+cu121 \
+#       --extra-index-url https://download.pytorch.org/whl/cu121
+
+# Transformers stack — versiones fijadas para Q-HEART
+transformers==4.43.3
+peft==0.13.2
+accelerate==1.0.1
+huggingface_hub>=0.24
+tokenizers>=0.19
+sentencepiece
+
+# Cuantización (reduce VRAM si es necesario)
+bitsandbytes>=0.43
+
+# Señales ECG
+wfdb>=4.1
+# Requerido por modeling_qheart.py (rearrange en AttentionMapper)
+einops
+
+# Visualización y análisis
+matplotlib
+seaborn
+scikit-learn
+ipython

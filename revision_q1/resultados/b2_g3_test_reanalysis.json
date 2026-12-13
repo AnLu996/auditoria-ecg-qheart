@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "n_bootstrap": 1000,
+  "results": {
+    "NDT": {
+      "G1_test": {
+        "total_pairs": 514,
+        "correct_both": 240,
+        "acc_both": 0.4669,
+        "chance_level": 0.25
+      },
+      "G3_test": {
+        "total_ecgs": 902,
+        "consistent_ecgs": 573,
+        "skipped_ecgs": 0,
+        "consistency": 0.6353,
+        "ci_95_lo": 0.6035,
+        "ci_95_hi": 0.6678,
+        "n_bootstrap": 1000,
+        "bootstrap_level": "patient"
+      },
+      "gap_G1_minus_G3": -0.1684
+    },
+    "LAFB": {
+      "G1_test": {
+        "total_pairs": 491,
+        "correct_both": 407,
+        "acc_both": 0.8289,
+        "chance_level": 0.25
+      },
+      "G3_test": {
+        "total_ecgs": 877,
+        "consistent_ecgs": 406,
+        "skipped_ecgs": 0,
+        "consistency": 0.4629,
+        "ci_95_lo": 0.4297,
+        "ci_95_hi": 0.4965,
+        "n_bootstrap": 1000,
+        "bootstrap_level": "patient"
+      },
+      "gap_G1_minus_G3": 0.366
+    },
+    "ASMI": {
+      "G1_test": {
+        "total_pairs": 471,
+        "correct_both": 444,
+        "acc_both": 0.9427,
+        "chance_level": 0.25
+      },
+      "G3_test": {
+        "total_ecgs": 859,
+        "consistent_ecgs": 601,
+        "skipped_ecgs": 0,
+        "consistency": 0.6997,
+        "ci_95_lo": 0.6678,
+        "ci_95_hi": 0.7314,
+        "n_bootstrap": 1000,
+        "bootstrap_level": "patient"
+      },
+      "gap_G1_minus_G3": 0.243
+    }
+  }
+}

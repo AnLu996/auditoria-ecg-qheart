@@ -1,0 +1,74 @@
+{
+  "NDT": {
+    "G1": {
+      "total": 1693,
+      "evaluated": 1693,
+      "skipped": 0,
+      "accuracy_both": 0.4867,
+      "accuracy_pos_ecg": 0.7744,
+      "accuracy_neg_ecg": 0.7035
+    },
+    "G2": {
+      "total": 2000,
+      "evaluated": 2000,
+      "skipped": 0,
+      "consistency": 0.669,
+      "both_yes": 1007,
+      "both_no": 331
+    },
+    "G3": {
+      "total": 89910,
+      "evaluated": 89910,
+      "skipped": 0,
+      "consistency": 0.8163
+    }
+  },
+  "LAFB": {
+    "G1": {
+      "total": 1647,
+      "evaluated": 1647,
+      "skipped": 0,
+      "accuracy_both": 0.8725,
+      "accuracy_pos_ecg": 0.9551,
+      "accuracy_neg_ecg": 0.9168
+    },
+    "G2": {
+      "total": 2000,
+      "evaluated": 2000,
+      "skipped": 0,
+      "consistency": 0.8415,
+      "both_yes": 641,
+      "both_no": 1042
+    },
+    "G3": {
+      "total": 87380,
+      "evaluated": 87380,
+      "skipped": 0,
+      "consistency": 0.7415
+    }
+  },
+  "ASMI": {
+    "G1": {
+      "total": 1626,
+      "evaluated": 1626,
+      "skipped": 0,
+      "accuracy_both": 0.9071,
+      "accuracy_pos_ecg": 0.9576,
+      "accuracy_neg_ecg": 0.9477
+    },
+    "G2": {
+      "total": 2000,
+      "evaluated": 2000,
+      "skipped": 0,
+      "consistency": 0.9045,
+      "both_yes": 590,
+      "both_no": 1219
+    },
+    "G3": {
+      "total": 86940,
+      "evaluated": 86940,
+      "skipped": 0,
+      "consistency": 0.8592
+    }
+  }
+}

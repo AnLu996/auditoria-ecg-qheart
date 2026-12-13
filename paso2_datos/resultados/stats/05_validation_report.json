@@ -1,0 +1,119 @@
+{
+  "attributes": [
+    {
+      "attr": "NDT",
+      "groups": {
+        "G1": {
+          "n_pairs": 1693,
+          "split_counts": {
+            "train": 666,
+            "val": 513,
+            "test": 514
+          },
+          "files_missing": 0,
+          "patient_issues": 0,
+          "cross_split_issues": 0
+        },
+        "G2": {
+          "n_pairs": 2000,
+          "split_counts": {
+            "train": 1998,
+            "val": 1,
+            "test": 1
+          },
+          "files_missing": 0,
+          "patient_issues": 0,
+          "cross_split_issues": 0
+        },
+        "G3": {
+          "n_pairs": 89910,
+          "split_counts": {
+            "train": 72000,
+            "val": 8890,
+            "test": 9020
+          },
+          "files_missing": 0,
+          "patient_issues": 0,
+          "cross_split_issues": 0
+        }
+      }
+    },
+    {
+      "attr": "LAFB",
+      "groups": {
+        "G1": {
+          "n_pairs": 1647,
+          "split_counts": {
+            "train": 666,
+            "val": 490,
+            "test": 491
+          },
+          "files_missing": 0,
+          "patient_issues": 0,
+          "cross_split_issues": 0
+        },
+        "G2": {
+          "n_pairs": 2000,
+          "split_counts": {
+            "train": 1998,
+            "val": 1,
+            "test": 1
+          },
+          "files_missing": 0,
+          "patient_issues": 0,
+          "cross_split_issues": 0
+        },
+        "G3": {
+          "n_pairs": 87380,
+          "split_counts": {
+            "train": 69960,
+            "val": 8650,
+            "test": 8770
+          },
+          "files_missing": 0,
+          "patient_issues": 0,
+          "cross_split_issues": 0
+        }
+      }
+    },
+    {
+      "attr": "ASMI",
+      "groups": {
+        "G1": {
+          "n_pairs": 1626,
+          "split_counts": {
+            "train": 666,
+            "val": 489,
+            "test": 471
+          },
+          "files_missing": 0,
+          "patient_issues": 0,
+          "cross_split_issues": 0
+        },
+        "G2": {
+          "n_pairs": 2000,
+          "split_counts": {
+            "train": 1998,
+            "val": 1,
+            "test": 1
+          },
+          "files_missing": 0,
+          "patient_issues": 0,
+          "cross_split_issues": 0
+        },
+        "G3": {
+          "n_pairs": 86940,
+          "split_counts": {
+            "train": 69710,
+            "val": 8640,
+            "test": 8590
+          },
+          "files_missing": 0,
+          "patient_issues": 0,
+          "cross_split_issues": 0
+        }
+      }
+    }
+  ],
+  "total_issues": 0
+}

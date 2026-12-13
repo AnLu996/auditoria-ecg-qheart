@@ -1,0 +1,116 @@
+{
+  "NDT": {
+    "G1_acc_both_test": {
+      "p": 0.4669,
+      "n": 514,
+      "k": 240,
+      "wilson_lo": 0.4242,
+      "wilson_hi": 0.5101,
+      "boot_lo": 0.4241,
+      "boot_hi": 0.5097
+    },
+    "G2_consistency_test": {
+      "p": 0.7316,
+      "n": 190,
+      "k": 139,
+      "wilson_lo": 0.6644,
+      "wilson_hi": 0.7895,
+      "boot_lo": 0.6684,
+      "boot_hi": 0.7947
+    },
+    "G3_consistency_all": {
+      "p": 0.6153,
+      "n": 8991,
+      "k": 5532,
+      "wilson_lo": 0.6052,
+      "wilson_hi": 0.6253,
+      "boot_lo": 0.6053,
+      "boot_hi": 0.6253
+    },
+    "G3_correctness_all": {
+      "p": 0.4468,
+      "n": 8991,
+      "k": 4017,
+      "wilson_lo": 0.4365,
+      "wilson_hi": 0.4571,
+      "boot_lo": 0.4365,
+      "boot_hi": 0.4567
+    }
+  },
+  "LAFB": {
+    "G1_acc_both_test": {
+      "p": 0.8289,
+      "n": 491,
+      "k": 407,
+      "wilson_lo": 0.7931,
+      "wilson_hi": 0.8596,
+      "boot_lo": 0.7963,
+      "boot_hi": 0.8615
+    },
+    "G2_consistency_test": {
+      "p": 0.8603,
+      "n": 179,
+      "k": 154,
+      "wilson_lo": 0.802,
+      "wilson_hi": 0.9036,
+      "boot_lo": 0.8101,
+      "boot_hi": 0.9106
+    },
+    "G3_consistency_all": {
+      "p": 0.4674,
+      "n": 8738,
+      "k": 4084,
+      "wilson_lo": 0.4569,
+      "wilson_hi": 0.4779,
+      "boot_lo": 0.4572,
+      "boot_hi": 0.4777
+    },
+    "G3_correctness_all": {
+      "p": 0.3781,
+      "n": 8738,
+      "k": 3304,
+      "wilson_lo": 0.368,
+      "wilson_hi": 0.3883,
+      "boot_lo": 0.3682,
+      "boot_hi": 0.3881
+    }
+  },
+  "ASMI": {
+    "G1_acc_both_test": {
+      "p": 0.9427,
+      "n": 471,
+      "k": 444,
+      "wilson_lo": 0.9179,
+      "wilson_hi": 0.9603,
+      "boot_lo": 0.9214,
+      "boot_hi": 0.9639
+    },
+    "G2_consistency_test": {
+      "p": 0.9112,
+      "n": 169,
+      "k": 154,
+      "wilson_lo": 0.8587,
+      "wilson_hi": 0.9455,
+      "boot_lo": 0.8639,
+      "boot_hi": 0.9527
+    },
+    "G3_consistency_all": {
+      "p": 0.7029,
+      "n": 8694,
+      "k": 6111,
+      "wilson_lo": 0.6932,
+      "wilson_hi": 0.7124,
+      "boot_lo": 0.6932,
+      "boot_hi": 0.7124
+    },
+    "G3_correctness_all": {
+      "p": 0.6738,
+      "n": 8694,
+      "k": 5858,
+      "wilson_lo": 0.6639,
+      "wilson_hi": 0.6836,
+      "boot_lo": 0.664,
+      "boot_hi": 0.6835
+    }
+  }
+}
